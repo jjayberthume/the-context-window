@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Context Window: Color key</title>
+<meta name="claude:search" content="A one-page reader's guide to a weekly AI newspaper's color system. Each section color is shown with its chakra, the section name, what the section covers and what to look for, on a deep aubergine page with line-drawn icons and a seated figure marking the seven chakra points. Also explains the weekly-only white, gray and black sections, the pink guest column and links, and the cream plain-language boxes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a friendly key printed on the inside cover of a weekend paper: short, clear, warm
+   IDEA the legend card of The Context Window: each color is a room in the paper, and the body's chakra ladder is the map
+   PICTURE a line-drawn seated figure with seven colored points crown to root, each labeled with its section
+   COLOUR No. 001's deep aubergine ground and cream ink; chakra tints only on sections; pink for notes and links; cream for plain-language boxes
+   TYPE Bricolage Grotesque masthead and bands, Fraunces (SOFT 100) headings, Newsreader body, Atkinson labels; matches the issue
+   LAYOUT masthead, title + figure beside the three rules, seven chakra cards, three weekly-only cards, other marks, sign-off */
+:root{color-scheme:dark;--bg:#1C1429;--paper:#241A36;--ink:#FFF1D1;--soft:#E6D9C2;--muted:#B9AECB;--rule:#FFF1D1;--pink:#F45679;--sh:#0B0712;--accent:#6F8BFF;--yellow:#FFC43D;--teal:#2BB5AE;--red:#FF7A63;
+--c1:#A855F7;--c2:#6B5CFF;--c3:#5EC8F8;--c4:#3FC285;--c5:#FFC43D;--c6:#FF9A55;--c7:#FF6A50;--w:#F4EFE6;--g:#9A93A8;--k:#0B0712;--t1:#B48CF2;--t2:#9A90FF;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--news:'Newsreader',Georgia,serif;--pad:clamp(16px,2.6vw,26px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.55 var(--news);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-variation-settings:'SOFT' 100;font-weight:800;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 10px}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,12px) 60px}
+.paper{background:var(--paper);border:3px solid var(--rule);border-radius:26px;box-shadow:8px 8px 0 var(--sh);padding:clamp(16px,3.4vw,48px)}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.mast svg{height:clamp(52px,7vw,88px);width:auto;display:block}
+.name{font:800 clamp(32px,5.8vw,66px)/1 var(--display);letter-spacing:-.03em}
+.ctx{filter:url(#ctxInner)}
+.tagl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font:700 clamp(17px,1.9vw,21px) var(--display);color:var(--pink);padding:10px 0;border-bottom:1.5px solid var(--rule);margin-top:8px}
+.edline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font:italic 15px/1.4 var(--news);color:var(--soft);padding:7px 0;border-bottom:4px double var(--rule)}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:30px;align-items:start}
+h1{font-size:clamp(30px,4.2vw,48px);margin-bottom:10px}
+.dek{font-size:clamp(17px,1.9vw,20px);color:var(--soft);margin-bottom:18px;max-width:60ch}
+.fig{width:100%;height:auto;display:block;border:2px solid var(--rule);border-radius:18px;background:var(--bg);box-shadow:5px 5px 0 var(--sh)}
+.rules{border:3px solid var(--pink);border-radius:22px;padding:20px 22px;background:var(--bg);box-shadow:6px 6px 0 var(--pink)}
+.rules h2{font-size:clamp(22px,2.6vw,28px);color:var(--pink);margin-bottom:12px}
+.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:q}
+.rules li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font:16px/1.45 var(--body);counter-increment:q}
+.rules li::before{content:counter(q);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#1C1429;font:800 15px var(--display);border:2px solid var(--sh)}
+.rules b{font-family:var(--display)}
+.spec{display:flex;height:16px;border-radius:9px;overflow:hidden;border:2px solid var(--sh);margin:6px 0 2px}
+.spec i{flex:1;background:var(--c)}
+.spec i.k{background:var(--k);box-shadow:inset 0 0 0 2px var(--ink)}
+.cap{font:13px/1.4 var(--body);color:var(--muted);margin:6px 0 0}
+.part{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:52px 0 18px;padding-bottom:8px;border-bottom:3px solid var(--rule)}
+.part h2{font-size:clamp(24px,3vw,34px)}
+.part span{font:14px var(--body);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{--t:#1C1429;--lc:var(--c);background:var(--bg);border:2px solid var(--rule);border-radius:22px;box-shadow:7px 7px 0 var(--c);overflow:hidden;display:flex;flex-direction:column}
+.card.lt{--t:var(--ink)}
+.card.c1{--lc:var(--t1)}.card.c2{--lc:var(--t2)}
+.card.dk{--t:var(--ink);--lc:var(--ink);box-shadow:7px 7px 0 var(--sh),7px 7px 0 2px var(--ink)}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--c);color:var(--t);padding:11px var(--pad);border-bottom:2px solid var(--rule)}
+.sh svg{width:42px;height:42px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sn{font:800 clamp(20px,2.3vw,25px)/1.1 var(--display);flex:1 1 0}
+.ss{font:700 13.5px var(--body);padding:3px 12px;border:2px solid currentColor;border-radius:999px;white-space:nowrap}
+.cb{padding:16px var(--pad) var(--pad);display:grid;gap:10px;flex:1}
+.cb p{margin:0;font-size:16.5px}
+.k{font:700 13px var(--body);color:var(--lc);display:block;margin-bottom:2px}
+.why{font-style:italic;color:var(--soft)}
+.look{font:14.5px/1.45 var(--body);color:var(--soft);border-top:2px dotted color-mix(in srgb,var(--rule) 30%,transparent);padding-top:10px;margin-top:auto}
+.look b{color:var(--lc)}
+.hex{font:700 12.5px var(--body);color:var(--muted);white-space:nowrap}
+.marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+.mk{border:2px solid var(--rule);border-radius:18px;padding:18px 20px;background:var(--bg);box-shadow:5px 5px 0 var(--sh)}
+.mk h3{font-size:21px;margin-bottom:8px}
+.mk p{font-size:16px;margin:0 0 8px}
+.mk.pk{box-shadow:5px 5px 0 var(--pink)}.mk.pk h3{color:var(--pink)}
+.layman{background:#FFF1D1;color:#2D2140;border:2px dashed #2D2140;box-shadow:4px 4px 0 var(--pink);border-radius:14px;padding:12px 15px;font:15.5px/1.45 var(--body);margin:10px 0 4px}
+.layman small{display:block;font-weight:700;font-size:13px;margin-bottom:3px}
+.wbox{background:var(--c4);color:#1C1429;border:2px solid var(--sh);border-radius:14px;box-shadow:4px 4px 0 var(--sh);padding:11px 15px;font:700 17px/1.3 var(--display);margin:10px 0 4px}
+.wbox small{display:block;font:700 13px var(--body);margin-bottom:3px}
+.labs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.lab{font:700 13px var(--body);border:1.5px solid var(--ink);border-radius:999px;padding:2px 11px}
+.il{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+.cite{color:var(--pink);font:700 .66em var(--body);vertical-align:super;line-height:0}
+.tog{border:2px solid #FFF1D1;border-radius:14px;padding:10px 14px;box-shadow:4px 4px 0 var(--pink);margin-top:10px;font-size:15px}
+.tog b{font:800 16px var(--serif);font-variation-settings:'SOFT' 100;color:var(--pink);display:block}
+.tops{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0 4px}
+.tops i{height:28px;border-radius:7px;background:var(--c);border:2px solid var(--sh)}
+.tops i.k{border-color:var(--ink)}
+.signoff{margin-top:44px;text-align:center;font:800 clamp(21px,2.6vw,28px)/1.2 var(--display);color:var(--pink)}
+.pfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1.5px solid var(--rule);font:14px var(--body);color:var(--muted)}
+@media(max-width:980px){.grid.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.intro,.grid,.marks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.mast svg{height:42px}.name{font-size:clamp(27px,9vw,34px)}.ctx{filter:none}body{font-size:16px}.paper{border-width:2px;box-shadow:4px 4px 0 var(--sh);padding:12px}.card{box-shadow:5px 5px 0 var(--c);border-radius:18px}.card.dk{box-shadow:5px 5px 0 var(--sh),5px 5px 0 2px var(--ink)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ctxInner" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#0B0712" flood-opacity=".55"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dx="2" dy="4"/><feGaussianBlur stdDeviation="2.2" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="inner"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge></filter></svg>
+<div class="wrap">
+<article class="paper">
+
+<header>
+ <div class="mast">
+  <svg id="logo" viewBox="16 8 172 92" role="img" aria-label="Attention logo: one token looks back at the others, thicker arcs for more attention"></svg>
+  <div class="name">The <span class="ctx"><span style="color:#A855F7">C</span><span style="color:#6B5CFF">o</span><span style="color:#5EC8F8">n</span><span style="color:#3FC285">t</span><span style="color:#FFC43D">e</span><span style="color:#FF9A55">x</span><span style="color:#FF6A50">t</span></span> Window</div>
+ </div>
+ <div class="tagl"><span>The art and science of working with AI.</span><span>Reader’s guide</span></div>
+ <div class="edline"><span>The color key · one page, keep it handy</span><span>Applies to every weekly issue, from No. 001</span></div>
+</header>
+
+<div class="intro">
+ <div>
+  <h1>Every color in the paper is a section</h1>
+  <p class="dek">The seven main sections follow the body’s chakras, from the crown of the head down to the root of the spine. The higher the color, the bigger the picture; the lower it sits, the more grounded and hands-on the story.</p>
+  <svg class="fig" viewBox="0 0 640 520" role="img" aria-label="A line-drawn seated figure with seven colored points along the spine, crown to root, each labeled with its section: Top story, The analogy, Sound booth, Tool updates, Try this week, Image and video studio, Reality check">
+   <g fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="160" cy="108" r="44"/>
+    <path d="M146 152v14M174 152v14"/>
+    <path d="M146 166Q100 172 92 214L84 330Q82 362 104 380M174 166Q220 172 228 214L236 330Q238 362 216 380"/>
+    <path d="M100 236Q98 330 118 386M220 236Q222 330 202 386"/>
+    <path d="M62 438Q60 404 104 392Q160 380 216 392Q260 404 258 438Q256 468 214 470H106Q64 468 62 438Z"/>
+    <path d="M92 440Q160 418 228 440M104 380Q130 398 160 398Q190 398 216 380"/>
+   </g>
+   <path d="M160 44V420" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 7"/>
+   <g stroke="var(--ink)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 6">
+    <path d="M176 44H330M176 100H330M176 162H330M176 224H330M176 286H330M176 348H330M176 410H330"/>
+   </g>
+   <g stroke="#0B0712" stroke-width="3">
+    <circle cx="160" cy="44" r="14" fill="#A855F7"/><circle cx="160" cy="100" r="13" fill="#6B5CFF"/><circle cx="160" cy="162" r="13" fill="#5EC8F8"/><circle cx="160" cy="224" r="13" fill="#3FC285"/><circle cx="160" cy="286" r="13" fill="#FFC43D"/><circle cx="160" cy="348" r="13" fill="#FF9A55"/><circle cx="160" cy="410" r="13" fill="#FF6A50"/>
+   </g>
+   <g font-family="Bricolage Grotesque,system-ui" font-weight="800" font-size="29">
+    <text x="342" y="44" fill="#B48CF2">Top story</text><text x="342" y="100" fill="#9A90FF">The analogy</text><text x="342" y="162" fill="#5EC8F8">Sound booth</text><text x="342" y="224" fill="#3FC285">Tool updates</text><text x="342" y="286" fill="#FFC43D">Try this week</text><text x="342" y="348" fill="#FF9A55">Image &amp; video</text><text x="342" y="410" fill="#FF6A50">Reality check</text>
+   </g>
+   <g font-family="Atkinson Hyperlegible,system-ui" font-size="22" fill="var(--soft)">
+    <text x="342" y="70">crown</text><text x="342" y="126">third eye</text><text x="342" y="188">throat</text><text x="342" y="250">heart</text><text x="342" y="312">solar plexus</text><text x="342" y="374">sacral</text><text x="342" y="436">root</text>
+   </g>
+   <g font-family="Atkinson Hyperlegible,system-ui" font-size="22" fill="var(--muted)"><text x="32" y="505">big picture ↑</text><text x="608" y="505" text-anchor="end">↓ hands-on, grounded</text></g>
+  </svg>
+ </div>
+ <aside class="rules">
+  <h2>Three rules of thumb</h2>
+  <ol>
+   <li><span><b>Chakra colors only ever mean a section.</b> If you see violet, indigo, sky blue, green, yellow, orange or red, you are in (or pointing to) that section. Nothing else in the paper borrows them.</span></li>
+   <li><span><b>Cream always means plain language.</b> The dashed cream “In layman’s terms” box translates the jargon right above it, in any section.</span></li>
+   <li><span><b>Pink is the paper talking.</b> Links, citation numbers, the guest column, notes and the sign-off are pink, so they never get mistaken for a section.</span></li>
+  </ol>
+  <div class="spec" aria-hidden="true"><i style="--c:var(--c1)"></i><i style="--c:var(--c2)"></i><i style="--c:var(--c3)"></i><i style="--c:var(--c4)"></i><i style="--c:var(--c5)"></i><i style="--c:var(--c6)"></i><i style="--c:var(--c7)"></i><i style="--c:var(--w)"></i><i style="--c:var(--g)"></i><i class="k"></i></div>
+  <p class="cap">The full run, in reading order: seven chakra sections, then the three weekly-only sections in white, gray and black.</p>
+  <h2 style="margin-top:22px;font-size:21px">At the top of every issue</h2>
+  <p style="font:16px/1.45 var(--body);margin:0">“The 30-second version” and “The week in numbers” always have exactly one entry per colored section, in this same order. Each number is about what happened in AI that week, and each tile jumps to its section.</p>
+  <div class="tops" aria-hidden="true"><i style="--c:var(--c1)"></i><i style="--c:var(--c2)"></i><i style="--c:var(--c3)"></i><i style="--c:var(--c4)"></i><i style="--c:var(--c5)"></i><i style="--c:var(--c6)"></i><i style="--c:var(--c7)"></i><i style="--c:var(--w)"></i><i style="--c:var(--g)"></i><i class="k" style="--c:var(--k)"></i></div>
+ </aside>
+</div>
+
+<div class="part"><h2>The seven chakra sections</h2><span>Crown to root, in the order they run</span></div>
+<div class="grid">
+ <section class="card c1" style="--c:var(--c1)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36V14l9 9 8-13 8 13 9-9v22z"/><path d="M7 42h34"/></svg><div class="sn">Top story</div><div class="ss">Crown · violet</div></div>
+  <div class="cb">
+   <p class="why">The crown is the highest point, the widest view.</p>
+   <p><span class="k">What it covers</span>The week’s single most important story for people who make things with AI, told in full: what happened, why it matters to you and what to do about it.</p>
+   <p class="look"><b>Look for</b> the drop cap, the biggest headline and the largest illustration. <span class="hex">#A855F7</span></p>
+  </div>
+ </section>
+ <section class="card c2 lt" style="--c:var(--c2)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg><div class="sn">The analogy</div><div class="ss">Third eye · indigo</div></div>
+  <div class="cb">
+   <p class="why">The third eye is insight: seeing what is hidden.</p>
+   <p><span class="k">What it covers</span>One hard idea from the week’s news, explained through an everyday comparison, so the concept sticks long after the headline fades.</p>
+   <p class="look"><b>Look for</b> a single “this is like that” picture carrying the whole explanation. <span class="hex">#6B5CFF</span></p>
+  </div>
+ </section>
+ <section class="card" style="--c:var(--c3)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8M16 14v20M24 7v34M32 14v20M40 20v8"/></svg><div class="sn">Sound booth</div><div class="ss">Throat · sky blue</div></div>
+  <div class="cb">
+   <p class="why">The throat is voice and expression.</p>
+   <p><span class="k">What it covers</span>Music, sound effects and voice: generators, voice changers, transcription and speech models, and how working musicians use them.</p>
+   <p class="look"><b>Look for</b> the “Listen” strip with buttons you can press to hear a before and after. <span class="hex">#5EC8F8</span></p>
+  </div>
+ </section>
+ <section class="card" style="--c:var(--c4)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41 8 25a9 9 0 0 1 16-11 9 9 0 0 1 16 11z"/></svg><div class="sn">Tool updates</div><div class="ss">Heart · green</div></div>
+  <div class="cb">
+   <p class="why">The heart is connection: the tools you live with every day.</p>
+   <p><span class="k">What it covers</span>What changed in the assistants and apps you already use, like Claude, ChatGPT and Gemini: new features, price moves, deadlines.</p>
+   <p class="look"><b>Look for</b> the little green calendar tag when there is a date you shouldn’t miss. <span class="hex">#3FC285</span></p>
+  </div>
+ </section>
+ <section class="card" style="--c:var(--c5)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><div class="sn">Try this week</div><div class="ss">Solar plexus · yellow</div></div>
+  <div class="cb">
+   <p class="why">The solar plexus is will and action: the place you act from.</p>
+   <p><span class="k">What it covers</span>One small exercise, about 15 minutes, tied to the week’s news, with numbered steps and a prompt you can copy.</p>
+   <p class="look"><b>Look for</b> numbered steps and an italic prompt box, ready to paste. <span class="hex">#FFC43D</span></p>
+  </div>
+ </section>
+ <section class="card" style="--c:var(--c6)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 4 35c-4-4-1-9 4-8 6 1 10-2 10-8A18 18 0 0 0 24 6z"/><circle cx="15" cy="21" r="2.5"/><circle cx="23" cy="14" r="2.5"/><circle cx="32" cy="17" r="2.5"/></svg><div class="sn">Image &amp; video studio</div><div class="ss">Sacral · orange</div></div>
+  <div class="cb">
+   <p class="why">The sacral chakra is creativity and play.</p>
+   <p><span class="k">What it covers</span>Image and video models, visual techniques and side-by-side tests, such as the same prompt run in two different image tools.</p>
+   <p class="look"><b>Look for</b> real image comparisons and feature scorecards. <span class="hex">#FF9A55</span></p>
+  </div>
+ </section>
+ <section class="card" style="--c:var(--c7)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h36"/><path d="M24 6v12M24 18v10c0 6-6 8-10 14M24 28c0 6 6 8 10 14M24 28v14"/></svg><div class="sn">Reality check</div><div class="ss">Root · red</div></div>
+  <div class="cb">
+   <p class="why">The root is grounding and safety: feet on the floor.</p>
+   <p><span class="k">What it covers</span>Ethics, safety and hype: policy, security, alignment and the claims worth doubting. Subtitled “Ethics, safety &amp; hype.”</p>
+   <p class="look"><b>Look for</b> “What we know / what we don’t” boxes, timelines and a hype check. <span class="hex">#FF6A50</span></p>
+  </div>
+ </section>
+ <aside class="mk" style="align-self:stretch">
+  <h3>Why the chakras?</h3>
+  <p>It was J.Jay’s idea: a color order everyone already half knows, so the paper reads like a rainbow from top to bottom. Each section sits at the chakra whose meaning fits it best, from the crown’s big picture down to the root’s safety checks.</p>
+  <p style="font:14.5px/1.45 var(--body);color:var(--muted);margin:0">The same seven colors spell “Context” in the masthead, C for crown through t for root.</p>
+ </aside>
+</div>
+
+<div class="part"><h2>The three weekly-only sections</h2><span>Beyond the rainbow: white, gray and black</span></div>
+<div class="grid three">
+ <section class="card" style="--c:var(--w)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="18" width="24" height="12" rx="3"/><circle cx="24" cy="9" r="4"/><circle cx="24" cy="39" r="4"/><circle cx="5" cy="24" r="3.5"/><circle cx="43" cy="24" r="3.5"/></svg><div class="sn">Lab by lab</div><div class="ss">White</div></div>
+  <div class="cb">
+   <p class="why">White light holds every color at once.</p>
+   <p><span class="k" style="color:var(--ink)">What it covers</span>Every major lab side by side: who shipped what this week, across models, voice, images, agents and research.</p>
+   <p class="look"><b style="color:var(--ink)">Look for</b> the lab-by-category dot grid and table. <span class="hex">#F4EFE6</span></p>
+  </div>
+ </section>
+ <section class="card" style="--c:var(--g)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12M14 17h12M14 23h8"/></svg><div class="sn">Research made plain</div><div class="ss">Gray</div></div>
+  <div class="cb">
+   <p class="why">Gray is the space between: findings not yet settled.</p>
+   <p><span class="k" style="color:#C9C3D4">What it covers</span>New papers and preprints, opened from their abstracts and explained in plain words, clearly marked when not yet reproduced.</p>
+   <p class="look"><b style="color:#C9C3D4">Look for</b> the “Preprint” label on every claim. <span class="hex">#9A93A8</span></p>
+  </div>
+ </section>
+ <section class="card dk" style="--c:var(--k)">
+  <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14 6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg><div class="sn">Builders’ bench</div><div class="ss">Black</div></div>
+  <div class="cb">
+   <p class="why">Black is the workshop: the terminal at night.</p>
+   <p><span class="k">What it covers</span>Coding tools, agents, MCP and models you can run on your own machine, with the commands and version numbers builders need.</p>
+   <p class="look"><b>Look for</b> a cream outline instead of a colored shadow, so black still shows on the dark page. <span class="hex">#0B0712</span></p>
+  </div>
+ </section>
+</div>
+
+<div class="part"><h2>Everything else on the page</h2><span>Marks that appear in every section</span></div>
+<div class="marks">
+ <div class="mk pk">
+  <h3>Pink: guest column, links and notes</h3>
+  <p>Pink is never a chakra. It marks the Guest column (a speech-bubble icon), the tagline and sign-off, and every source: <span class="il">underlined links</span> with small numbers<span class="cite">12</span> that match the numbered Sources list at the end.</p>
+  <div class="tog"><b>Something J.Jay and I learned working together</b>A short signed note from Claude near the end of each issue, in a cream outline with a pink shadow.</div>
+ </div>
+ <div class="mk">
+  <h3>Cream: “In layman’s terms”</h3>
+  <p>Wherever a story gets technical, the full detail comes first and a cream box follows, translating the jargon with an everyday analogy.</p>
+  <div class="layman"><small>In layman’s terms</small>A context window is a desk: the bigger it is, the more pages the model can spread out and look at while it works.</div>
+ </div>
+ <div class="mk">
+  <h3>“Why it matters to you” boxes</h3>
+  <p>Each story’s takeaway sits in a solid box that takes its own section’s color, so a green box is always a Tool updates takeaway.</p>
+  <div class="wbox"><small>Why it matters to you</small>Move your projects before the old site closes.</div>
+ </div>
+ <div class="mk">
+  <h3>How sure are we? Status labels</h3>
+  <p>Outlined pills on stories and in the Sources list say how solid each claim is. Rumors never make the paper; the footer lists the ones we skipped.</p>
+  <div class="labs"><span class="lab">Confirmed</span><span class="lab">Reported</span><span class="lab">Preprint</span></div>
+  <p class="cap">Confirmed: a primary source or two independent reports. Reported: credible reporting, not yet confirmed. Preprint: research not yet reproduced.</p>
+ </div>
+</div>
+
+<div class="signoff">What’s new, what’s next, stay in context!</div>
+<div class="pfoot"><span>The Context Window · reader’s guide to the colors</span><span>Weekly, every Friday</span></div>
+</article>
+</div>
+<script>
+{
+ const P=[[24,30,'var(--teal)'],[60,26,'var(--yellow)'],[92,34,'var(--accent)'],[132,26,'var(--pink)'],[164,20,'var(--red)']],f=109,arcs=[[39,2],[73,5.5],[145,3.5],[174,1.5]];
+ const svg=arcs.map(([x,w])=>{const d=Math.abs(x-f),cy=Math.max(12,76-d*0.95);return `<path d="M${f} 76Q${(f+x)/2} ${cy} ${x} 76" fill="none" stroke="var(--rule)" stroke-width="${w}" stroke-linecap="round"/>`}).join('')+P.map(([x,w,c])=>`<rect x="${x}" y="76" width="${w}" height="16" rx="8" fill="${c}" stroke="var(--rule)" stroke-width="2"/>`).join('');
+ document.getElementById('logo').innerHTML=svg;
+}
+</script>
+</body>
+</html>

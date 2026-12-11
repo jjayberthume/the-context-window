@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Context Window · The art and science of working with AI</title>
+<meta name="description" content="The Context Window: a weekly newspaper on the art and science of working with AI, published every Friday.">
+<meta property="og:title" content="The Context Window">
+<meta property="og:description" content="The art and science of working with AI. A weekly paper, every Friday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1C1429;--paper:#241A36;--ink:#FFF1D1;--soft:#E6D9C2;--muted:#B9AECB;--rule:#FFF1D1;--accent:#6F8BFF;--pink:#F45679;--yellow:#FFC43D;--teal:#2BB5AE;--red:#FF7A63;--link:#4FD1C9;--sh:#0B0712;
+--c1:#A855F7;--c2:#6B5CFF;--c3:#5EC8F8;--c4:#3FC285;--c5:#FFC43D;--c6:#FF9A55;--c7:#FF6A50;--w:#F4EFE6;--g:#9A93A8;--k:#0B0712;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--news:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.6 var(--news)}
+a{color:var(--link);text-underline-offset:3px}
+h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,12px) 60px}
+.paper{background:var(--paper);border:3px solid var(--rule);border-radius:26px;box-shadow:8px 8px 0 var(--sh);padding:clamp(18px,3.4vw,48px)}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.mast svg{height:clamp(60px,8vw,100px);width:auto;display:block}
+.name{font:800 clamp(34px,6.4vw,74px)/1 var(--display);letter-spacing:-.03em}
+.ctx{filter:url(#ctxInner)}
+.tagl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;font:700 clamp(18px,2vw,22px) var(--display);color:var(--pink);padding:12px 0;border-bottom:3px solid var(--rule);margin-top:8px}
+.pieces{display:flex;gap:10px;align-items:center}
+.pieces i{display:block;width:16px;height:16px;border:2px solid var(--sh)}
+.pc{border-radius:50%}.ps{border-radius:3px;transform:rotate(12deg)}.pp{width:32px!important;height:14px!important;border-radius:8px}
+.pt{width:0!important;height:0!important;border:0!important;border-left:10px solid transparent!important;border-right:10px solid transparent!important;border-bottom:17px solid var(--pink)!important}
+.edline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font:italic 15px/1.4 var(--news);color:var(--soft);padding:7px 0;border-bottom:4px double var(--rule)}
+.band{display:flex;height:10px;margin:28px 0 0;border-radius:6px;overflow:hidden;border:2px solid var(--sh)}
+.band i{flex:1}
+.label{font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin:34px 0 14px}
+.latest{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;border:3px solid var(--c1);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:6px 6px 0 var(--c1);background:color-mix(in srgb,var(--c1) 8%,transparent)}
+.latest .no{font:800 14px var(--display);color:var(--c1);letter-spacing:.08em;text-transform:uppercase}
+.latest h2{font:800 clamp(26px,3.6vw,40px)/1.08 var(--serif);margin:8px 0 12px}
+.latest .date{font:italic 16px var(--news);color:var(--soft);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--pink);color:#1C1429;font:800 17px var(--display);text-decoration:none;border:2px solid var(--sh);box-shadow:4px 4px 0 var(--sh)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sh)}
+.btn:focus-visible,.row:focus-visible,.key:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.inside{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:15.5px/1.4 var(--display)}
+.inside li{display:flex;gap:10px;align-items:baseline}
+.inside li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--sh);transform:translateY(1px)}
+.inside li.dk::before{border-color:var(--ink)}
+.archive{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--rule);border-radius:16px;padding:14px 18px;background:var(--bg)}
+.row:hover{border-color:var(--pink)}
+.row b{font:800 22px var(--display);color:var(--pink)}
+.row span{font:600 17px/1.3 var(--news)}
+.row em{font:italic 15px var(--news);color:var(--muted)}
+.key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--rule);border-radius:22px;padding:18px;background:var(--bg);box-shadow:6px 6px 0 var(--pink)}
+.key img{width:100%;height:340px;object-fit:cover;object-position:top;display:block;border-radius:12px;border:2px solid var(--sh)}
+.key h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.key p{color:var(--soft);font-size:17px}
+.key .go{font:800 16px var(--display);color:var(--link)}
+.about{background:#FFF1D1;color:#2D2140;border:2px dashed #2D2140;box-shadow:4px 4px 0 var(--pink);border-radius:14px;padding:16px 20px;font-size:17px;margin-top:34px}
+.about b{font-family:var(--display)}
+.signoff{margin-top:40px;text-align:center;font:800 clamp(22px,2.8vw,30px)/1.2 var(--display);color:var(--pink)}
+.pfoot{margin-top:16px;padding-top:12px;border-top:3px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font:14px var(--display);color:var(--muted)}
+@media (max-width:760px){.latest,.key{grid-template-columns:1fr}.row{grid-template-columns:auto minmax(0,1fr)}.row em{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ctxInner" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#0B0712" flood-opacity=".55"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dx="2" dy="4"/><feGaussianBlur stdDeviation="2.2" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="inner"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge></filter></svg>
+<div class="wrap">
+<main class="paper">
+
+<header>
+ <div class="mast">
+  <svg id="logo" viewBox="16 8 172 92" role="img" aria-label="Attention logo: one token looks back at the others, thicker arcs for more attention"></svg>
+  <h1 class="name" style="margin:0">The <span class="ctx"><span style="color:#A855F7">C</span><span style="color:#6B5CFF">o</span><span style="color:#5EC8F8">n</span><span style="color:#3FC285">t</span><span style="color:#FFC43D">e</span><span style="color:#FF9A55">x</span><span style="color:#FF6A50">t</span></span> Window</h1>
+ </div>
+ <div class="tagl"><span>The art and science of working with AI.</span><span class="pieces" aria-hidden="true"><i class="pc" style="background:var(--pink)"></i><i class="ps" style="background:var(--ink)"></i><i class="pt"></i><i class="pp" style="background:var(--ink)"></i><i class="pc" style="background:var(--pink);width:10px;height:10px"></i></span></div>
+ <div class="edline"><span>A weekly paper · new issue every Friday</span><span>Creative direction by J.Jay Berthume</span></div>
+</header>
+
+<div class="band" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><i style="background:var(--c6)"></i><i style="background:var(--c7)"></i></div>
+
+<div class="label">Latest issue</div>
+<section class="latest" aria-labelledby="latest-h">
+ <div>
+  <div class="no">Vol. 1 · No. 001</div>
+  <h2 id="latest-h">Streaming draws a line through fully AI-made music</h2>
+  <div class="date">Friday, December 11, 2026 · news from December 3 to 10 · about a 20-minute read</div>
+  <p>Tidal and YouTube push back on wholly AI-generated tracks, labs hide their models’ “thinking,” free transcription gets good, Nano Banana 3 adds layers, and labs testing unreleased AI find weak spots in encryption math.</p>
+  <a class="btn" href="issues/no-001.html">Read No. 001 →</a>
+ </div>
+ <ul class="inside" aria-label="Sections in this issue">
+  <li style="--c:var(--c1)">Top story</li>
+  <li style="--c:var(--c2)">The analogy</li>
+  <li style="--c:var(--c3)">Sound booth</li>
+  <li style="--c:var(--c4)">Tool updates</li>
+  <li style="--c:var(--c5)">Try this week</li>
+  <li style="--c:var(--c6)">Image &amp; video studio</li>
+  <li style="--c:var(--c7)">Reality check</li>
+  <li style="--c:var(--w)">Lab by lab</li>
+  <li style="--c:var(--g)">Research made plain</li>
+  <li style="--c:var(--k)" class="dk">Builders’ bench</li>
+  <li style="--c:var(--pink)">Guest column</li>
+ </ul>
+</section>
+
+<div class="label">Archive</div>
+<nav class="archive" aria-label="All issues">
+ <a class="row" href="issues/no-001.html"><b>001</b><span>Streaming draws a line through fully AI-made music</span><em>December 11, 2026</em></a>
+</nav>
+
+<div class="label">How to read the paper</div>
+<a class="key" href="color-key/">
+ <img src="color-key/the-context-window_color-key.png" alt="The Context Window color key: seven chakra-colored sections from crown violet to root red, plus the weekly white, gray and black sections" loading="lazy" width="2560" height="7610">
+ <div>
+  <h3>The color key</h3>
+  <p>Every section has its own color, running crown to root like the chakras: violet for the top story down to red for the reality check. White, gray and black hold the deep dives, and pink is for guests.</p>
+  <span class="go">Open the color key →</span>
+ </div>
+</a>
+
+<div class="about"><b>About the paper.</b> The Context Window is for people who use AI creatively and deeply and borrow ideas across fields. Each issue mixes some real technical detail with simple, practical advice, explains the hard parts in plain language, and links every claim to its source.</div>
+
+<div class="signoff">What’s new, what’s next, stay in context!</div>
+<div class="pfoot"><span>The Context Window · weekly, every Friday</span><span>© 2026 J.Jay Berthume · all rights reserved</span></div>
+</main>
+</div>
+<script>
+{
+ const P=[[24,30,'var(--teal)'],[60,26,'var(--yellow)'],[92,34,'var(--accent)'],[132,26,'var(--pink)'],[164,20,'var(--red)']],f=109,arcs=[[39,2],[73,5.5],[145,3.5],[174,1.5]];
+ const svg=arcs.map(([x,w])=>{const d=Math.abs(x-f),cy=Math.max(12,76-d*0.95);return `<path d="M${f} 76Q${(f+x)/2} ${cy} ${x} 76" fill="none" stroke="var(--rule)" stroke-width="${w}" stroke-linecap="round"/>`}).join('')+P.map(([x,w,c])=>`<rect x="${x}" y="76" width="${w}" height="16" rx="8" fill="${c}" stroke="var(--rule)" stroke-width="2"/>`).join('');
+ document.getElementById('logo').innerHTML=svg;
+}
+</script>
+</body>
+</html>
