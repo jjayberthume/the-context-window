@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- The Context Window No. 002 · v1.1 (Dec 20, 2026), Final after Fable’s pass and Astra’s review. Covers AI news from Dec 11 to 19, 2026. Built from No. 001 _Final v1.1 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Context Window · No. 002 · December 19, 2026</title>
+<meta name="claude:search" content="The second weekly edition of a personal AI newspaper, covering AI news from December 11 to 19, 2026: ChatGPT’s GPT-6.3 Astra hearing audio directly, what a Lean proof check can and can’t promise, Lyria 4 and Suno v6.1 taking hummed and MIDI melodies, Claude dictation, ChatGPT Skydive and the free Gemini agent, Meta’s Muse Video 2, OpenAI’s claimed proofs of famous conjectures, Google’s $1 billion FTC settlement, and a worm in agent config files. Chakra-colored section panels on a deep aubergine page, line drawings, two playable listening demos, cream plain-language boxes and a numbered sources list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a weekend paper for a curious maker: direct, specific, warm, never breathless
+   IDEA The Context Window, a weekly: a broadsheet of colour-coded panels, each section its own room
+   PICTURE line-drawn emblems per section, a spinning record for the lead, infographics wherever a number tells the story
+   COLOUR deep aubergine ground, cream ink; chakra colours on section bands, shadows, charts and emblems; cream layman boxes; pink for notes, links and sign-off
+   TYPE masthead, bands, boxes and labels in Bricolage Grotesque + Atkinson (the playful layer); headlines in Fraunces, body in Newsreader (the newspaper layer)
+   LAYOUT masthead, chip nav, 30-second box beside the week in numbers, then one panel per section with a coloured header band; two columns above 900px, one on phones */
+:root{color-scheme:dark;--bg:#1C1429;--paper:#241A36;--surface:#2A2040;--ink:#FFF1D1;--soft:#E6D9C2;--muted:#B9AECB;--rule:#FFF1D1;--accent:#6F8BFF;--pink:#F45679;--yellow:#FFC43D;--teal:#2BB5AE;--red:#FF7A63;--link:#4FD1C9;--sh:#0B0712;
+--c1:#A855F7;--c2:#6B5CFF;--c3:#5EC8F8;--c4:#3FC285;--c5:#FFC43D;--c6:#FF9A55;--c7:#FF6A50;--w:#F4EFE6;--g:#9A93A8;--k:#0B0712;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--news:'Newsreader',Georgia,serif;--pad:clamp(16px,3vw,36px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.6 var(--news);overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+code{font-size:.9em;background:var(--paper);border:1px solid color-mix(in srgb,var(--rule) 30%,transparent);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,12px) 60px}
+.paper{background:var(--paper);border:3px solid var(--rule);border-radius:26px;box-shadow:8px 8px 0 var(--sh);padding:clamp(16px,3.4vw,48px)}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.mast svg{height:clamp(60px,8vw,100px);width:auto;display:block}
+h1.name{margin:0}
+.layman code,.why code{background:#F3E2B8;color:#1C1429;border-color:#1C1429}
+.st{display:block;min-height:1.3em;font-size:14px;color:var(--soft);margin-top:6px}
+.name{font:800 clamp(34px,6.4vw,74px)/1 var(--display);letter-spacing:-.03em}
+.ctx{filter:url(#ctxInner)}
+.meta{font-size:14px;color:var(--soft);text-align:right;line-height:1.45}
+.meta b{display:block;font:800 18px var(--display);color:var(--ink)}
+.tagl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;font:700 clamp(18px,2vw,22px) var(--display);color:var(--pink);padding:12px 0 12px;border-bottom:3px solid var(--rule);margin-top:8px}
+.pieces{display:flex;gap:10px;align-items:center}
+.pieces i{display:block;width:16px;height:16px;border:2px solid var(--sh)}
+.pc{border-radius:50%}.ps{border-radius:3px;transform:rotate(12deg)}.pp{width:32px!important;height:14px!important;border-radius:8px}
+.pt{width:0!important;height:0!important;border:0!important;border-left:10px solid transparent!important;border-right:10px solid transparent!important;border-bottom:17px solid var(--pink)!important}
+.strip{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 0}
+.strip a{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-radius:999px;background:var(--c);color:#1C1429;font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--sh);box-shadow:2px 2px 0 var(--sh);white-space:nowrap}
+.strip a.dk{color:var(--ink);border-color:var(--ink)}
+.strip a:hover,.strip a:focus-visible{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--sh);outline:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px}
+.quick{border:3px solid var(--pink);border-radius:22px;padding:20px 22px;background:var(--bg);box-shadow:6px 6px 0 var(--pink)}
+.quick h2,.glance h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.quick h2{color:var(--pink)}
+.quick ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.quick li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.45;counter-increment:q}
+.quick li::before{content:counter(q);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#1C1429;font:800 15px var(--display);border:2px solid var(--sh)}
+.glance{border:2px dashed color-mix(in srgb,var(--rule) 55%,transparent);border-radius:22px;padding:20px 22px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.num b{display:block;font:800 clamp(28px,3.4vw,40px)/1 var(--display);color:var(--ink)}
+.num span{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:4px}
+.bars{display:grid;gap:7px;font-size:14px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(7em,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t{height:20px;border-radius:10px;background:color-mix(in srgb,var(--rule) 10%,transparent)}
+.bar .t i{display:block;height:100%;border-radius:10px;background:var(--c);border:2px solid var(--sh)}
+.bar .t i.dk{border-color:var(--ink)}
+.bar .v{text-align:right;font-weight:700;white-space:nowrap}
+.cap{font-size:13px;color:var(--muted);margin:4px 0 0}
+.sec{--t:#1C1429;--lc:var(--c);background:var(--bg);border:2px solid var(--rule);border-radius:24px;box-shadow:8px 8px 0 var(--c);margin-top:52px;padding:0 var(--pad) var(--pad);overflow:hidden}
+.sec.dk{--t:var(--ink);--lc:var(--ink);box-shadow:8px 8px 0 var(--sh),8px 8px 0 2px var(--ink)}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--c);color:var(--t);margin:0 calc(-1*var(--pad)) clamp(22px,2.8vw,32px);padding:12px var(--pad);border-bottom:2px solid var(--rule)}
+.sh svg{width:46px;height:46px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sn{font:800 clamp(21px,2.6vw,28px)/1.1 var(--display);flex:1 1 auto}
+.ss{font-size:14px;font-weight:700;padding:3px 12px;border:2px solid currentColor;border-radius:999px;white-space:nowrap}
+.sec>h2,.story>h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+.lead .story>h2{font-size:clamp(32px,5vw,54px)}
+.dek{font-size:clamp(18px,2vw,21px);color:var(--soft);margin-bottom:18px;max-width:66ch}
+.hard{font-weight:700}
+.lead .hard::first-letter{float:left;font:800 78px/.78 var(--display);color:var(--c1);margin:8px 12px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px}
+.story{max-width:74ch}
+.brief{padding:18px 0;border-top:2px dotted color-mix(in srgb,var(--rule) 30%,transparent)}
+.two>div>.brief:first-child,.two>.brief:nth-child(-n+2){border-top:0;padding-top:0}
+.brief h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.lab{display:inline-block;font-size:13px;color:var(--lc);font-weight:700;margin-bottom:6px;border:1.5px solid var(--lc);border-radius:999px;padding:1px 10px}
+.why{background:var(--pink);color:#2D2140;border:2px solid var(--sh);border-radius:14px;box-shadow:4px 4px 0 var(--sh);padding:14px 18px;font:700 18px/1.3 var(--display);margin:18px 0}
+.why small{display:block;font:700 13px var(--body);margin-bottom:4px}
+.layman{background:#FFF1D1;color:#2D2140;border:2px dashed #2D2140;box-shadow:4px 4px 0 var(--pink);border-radius:14px;padding:14px 16px;font-size:16px;margin:18px 0}
+.layman small{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.hype{border:2px solid var(--rule);border-radius:14px;padding:12px 16px;margin:18px 0;font-size:16px;background:var(--paper)}
+.hype b{font-family:var(--display)}
+.side{background:var(--paper);border:2px solid var(--rule);border-radius:18px;box-shadow:5px 5px 0 var(--sh);padding:20px}
+.side h3{font-size:22px;margin-bottom:10px}
+.side ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.art{width:100%;height:auto;display:block;margin:0 0 14px}
+.hero{width:100%;height:auto;display:block;margin:4px 0 20px;border:2px solid var(--rule);border-radius:18px;background:var(--paper);box-shadow:5px 5px 0 var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.stat{border:2px solid var(--rule);border-radius:14px;padding:14px;background:var(--paper)}
+.stat b{display:block;font:800 clamp(34px,4.4vw,50px)/1 var(--display);color:var(--c)}
+.stat span{display:block;font-size:14px;color:var(--soft);margin:8px 0 10px;line-height:1.35}
+.mb{height:10px;border-radius:6px;background:color-mix(in srgb,var(--rule) 14%,transparent);overflow:hidden}
+.mb i{display:block;height:100%;background:var(--c);border-radius:6px}
+.cal{float:right;margin:0 0 10px 16px;width:78px;border:2px solid var(--rule);border-radius:12px;overflow:hidden;text-align:center;box-shadow:3px 3px 0 var(--sh);background:var(--paper)}
+.cal span{display:block;background:var(--c4);color:#1C1429;font-weight:700;font-size:13px;padding:2px 0;border-bottom:2px solid var(--rule)}
+.cal b{display:block;font:800 34px/1.25 var(--display)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0 10px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--c7);border-radius:2px}
+.tl div{position:relative;padding:30px 12px 0 0;font-size:14px;line-height:1.35;color:var(--soft)}
+.tl div::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--c7)}
+.tl div.done::before{background:var(--c7)}
+.tl b{display:block;font:800 16px var(--display);color:var(--ink);margin-bottom:2px}
+.mx{display:grid;gap:4px;margin:6px 0 22px}
+.mxr{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,40px);align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 18%,transparent);font-weight:700;font-size:15px}
+.mxr.hd{border-bottom:2px solid var(--rule);font-size:13px;color:var(--muted)}
+.mxr span{justify-self:center;width:22px;height:22px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--rule) 30%,transparent)}
+.mxr span.on{background:var(--c);border:2px solid var(--sh)}
+.mxr span.on.dk{border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:4px 0 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--sh);vertical-align:-2px;margin-right:6px}
+.orch{display:grid;grid-template-columns:repeat(7,22px);gap:6px;margin:12px 0 4px}
+.orch i{width:22px;height:22px;border-radius:50%;border:2px solid color-mix(in srgb,var(--rule) 45%,transparent)}
+.orch i.on{background:var(--pink);border-color:var(--rule)}
+.il{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+.cite{font-size:.66em;line-height:0;margin-left:1px}.cite a{color:var(--pink);font-weight:700;text-decoration:none}
+.steps{margin:6px 0 12px;padding-left:22px;display:grid;gap:6px}
+.prompt{font-size:15px;background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0;font-style:italic}
+.prompt small{display:block;font-style:normal;font-weight:700;color:var(--muted);margin-bottom:4px}
+.listen{margin-top:26px;border:2px solid var(--c3);border-radius:18px;padding:18px 20px;background:var(--paper)}
+.listen h3{font-size:22px;margin-bottom:4px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.demo{border:1.5px solid color-mix(in srgb,var(--rule) 40%,transparent);border-radius:14px;padding:14px}
+.demo b{font-family:var(--display);font-size:18px}
+.demo p{font-size:15px;color:var(--soft);margin:6px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.pb{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sh);background:var(--c3);color:#1C1429;font:700 15px var(--body);cursor:pointer;box-shadow:2px 2px 0 var(--sh)}
+.pb.alt{background:var(--ink)}
+.pb:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--sh)}
+.pb:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pb[aria-pressed=true]{background:var(--pink)}
+.demo details{font-size:14px;margin-top:10px;color:var(--soft)}
+.demo summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:30px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:700 14px var(--body);color:var(--muted);border-bottom:2px solid var(--rule);padding:8px 10px 8px 0}
+td{border-bottom:1px solid color-mix(in srgb,var(--rule) 22%,transparent);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+td.lb{white-space:nowrap;color:var(--pink);font-weight:700}
+.pull{font:800 clamp(24px,3.2vw,34px)/1.15 var(--display);color:var(--pink);margin:4px 0 22px;padding:0 0 0 54px;position:relative;text-wrap:balance}
+.pull::before{content:"\201C";position:absolute;left:0;top:-10px;font-size:92px;line-height:1}
+.guest .by{color:var(--muted);font-size:15px;margin-bottom:14px;font-style:italic}
+.guest .gcols{columns:2 300px;column-gap:36px}
+.guest .gcols p{break-inside:avoid}
+.guest .note{font-size:14px;color:var(--muted);margin-top:12px}
+.tog{margin-top:52px;border:2px solid #FFF1D1;border-radius:18px;padding:20px 22px;box-shadow:6px 6px 0 var(--pink);font-size:17px}
+.tog .tk{font:800 22px/1.15 var(--display);color:var(--pink);margin-bottom:8px}
+.tog p{margin:0}.tog .sig{margin-top:10px;font-weight:700;font-size:14px;color:var(--muted)}.tog .sig::before{content:"— "}
+.srcs{margin-top:40px;padding-top:16px;border-top:3px solid var(--rule);font-size:14px}
+.srcs h2{font:800 24px var(--display);margin:0 0 4px}
+.srcs .key{color:var(--muted);margin-bottom:10px}
+.srcs ol{margin:0;padding-left:26px;display:grid;gap:4px}
+.srcs li{overflow-wrap:anywhere}
+.srcs i{font-style:normal;color:var(--pink);font-weight:700}
+.signoff{margin-top:30px;text-align:center;font:800 clamp(22px,2.8vw,30px)/1.2 var(--display);color:var(--pink)}
+.pfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1.5px solid var(--rule);font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.stack-side{display:grid;gap:0}
+.pf{display:grid;gap:8px}
+.pf>div{display:grid;grid-template-columns:6.5em auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 18%,transparent)}
+.pf b{font:700 16px var(--body)}
+.pf small{grid-column:1/-1;font:13.5px/1.35 var(--body);color:var(--soft)}
+.pf span{justify-self:start;font:700 13px var(--body);padding:2px 10px;border-radius:999px;border:2px solid var(--sh)}
+.pt-r{background:var(--pink);color:#2D2140}.pt-o{background:var(--ink);color:#1C1429}.pt-g{background:var(--c1);color:#1C1429}.pt-y{background:transparent;color:var(--ink);border-color:var(--ink)!important}.pt-n{background:transparent;color:var(--muted);border:2px dashed var(--muted)!important}
+.qt{margin:22px 0 0;font:800 22px/1.25 var(--serif);font-variation-settings:'SOFT' 100;color:var(--c1);padding-left:16px;border-left:4px solid var(--c1)}
+.qt small{display:block;font:700 13px var(--body);color:var(--muted);margin-top:6px}
+.ku{display:grid;grid-template-columns:1fr;gap:12px;font-size:14px;font-family:var(--body);margin-bottom:16px}
+.ku>div{border:2px solid var(--c7);border-radius:12px;padding:10px 12px}
+.ku>div+div{border-style:dashed}
+.ku b{font:800 15px var(--display);color:var(--c7)}
+.ku ul{margin:6px 0 0;padding-left:16px;display:grid;gap:4px}
+@media(min-width:901px){.cols>aside.stack-side{position:static}}
+.sec.lt{--t:var(--ink)}.sec.lt .why{color:var(--ink)}.quick li[style*="--c2"]::before{color:var(--ink)}
+.sec>.hero{max-width:860px;margin-inline:auto}.guest .hero{max-width:760px;margin-inline:auto}
+.quick ol{gap:9px}.quick li{font-size:15.5px}.quick li.dk::before{background:var(--sh);color:var(--ink);border-color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wt{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--c);border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.wt:hover,.wt:focus-visible{background:color-mix(in srgb,var(--c) 22%,transparent);outline:none}
+.wt b{display:block;font:800 clamp(24px,2.6vw,32px)/1.05 var(--serif);font-variation-settings:'SOFT' 100;color:var(--c);margin:2px 0 4px;white-space:nowrap}
+.wn{display:block;font:700 12px var(--body);color:var(--c)}
+.wl{display:block;font:14px/1.3 var(--body);color:var(--soft)}
+.wt.dk{border-color:var(--ink);background:var(--sh)}.wt.dk b,.wt.dk .wn{color:var(--ink)}
+@media(max-width:420px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.why .cite a{color:inherit}.legend i.dk{border-color:var(--ink)}.mx{max-width:680px}#across td:nth-child(3){white-space:nowrap}
+
+.sec>h2,.story>h2,.brief h3,.side h3,.quick h2,.glance h2,.listen h3,.guest h2,.srcs h2,.tog .tk,#across h3{font-family:var(--serif);font-variation-settings:'SOFT' 100;font-weight:800;letter-spacing:-.015em}
+.lead .hard::first-letter{font-family:var(--serif)!important;font-variation-settings:'SOFT' 100}
+.lab,.cap,.meta,.strip,.ss,.bar,.num span,.legend,.mxr,.tl div,th,td,.srcs,.pfoot,.demo p,.demo details,.pb,.steps,.layman,.prompt,.side ul,.quick li,.why small{font-family:var(--body)}
+.num b{font-family:var(--serif);font-variation-settings:'SOFT' 100}
+.stat b{font-family:var(--serif);font-variation-settings:'SOFT' 100}
+.edline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font:italic 15px/1.4 var(--news);color:var(--soft);padding:7px 0;border-bottom:4px double var(--rule)}
+.tagl{border-bottom:1.5px solid var(--rule)!important}
+@media(min-width:760px){.story>p:not(.dek),.brief>p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+.why{background:var(--c,var(--pink));color:#1C1429;border-color:var(--sh)}
+.sec.dk .why{background:var(--sh);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.strip a{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:2px solid var(--c);box-shadow:none;gap:7px;font-size:14.5px}
+.strip a svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.strip a.dk{background:var(--sh);color:var(--ink);border-color:var(--ink)}
+.strip a:hover,.strip a:focus-visible{background:var(--c);color:#1C1429;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--sh)}
+.strip a.dk:hover,.strip a.dk:focus-visible{background:var(--ink);color:var(--sh)}
+@media(prefers-reduced-motion:no-preference){.spin{animation:spin 16s linear infinite;transform-box:view-box;transform-origin:135px 125px}@keyframes spin{to{transform:rotate(360deg)}}}
+@media(max-width:900px){.cols,.two,.top,.lgrid{grid-template-columns:minmax(0,1fr)}.two>div+div>.brief:first-child{border-top:2px dotted color-mix(in srgb,var(--rule) 30%,transparent);padding-top:18px}.two>.brief:nth-child(2){border-top:2px dotted color-mix(in srgb,var(--rule) 30%,transparent);padding-top:18px}}
+@media(max-width:700px){.mast{grid-template-columns:auto minmax(0,1fr)}.meta{grid-column:1/-1;text-align:left}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:minmax(0,1fr)}.tl::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto}.tl div{padding:0 0 16px 36px}.stats{grid-template-columns:minmax(0,1fr)}.mxr{grid-template-columns:minmax(0,1fr) repeat(5,30px)}}
+@media(max-width:480px){.mast svg{height:44px}.name{font-size:clamp(28px,9vw,36px)}.ctx{filter:none}body{font-size:16px}.paper{border-width:2px;box-shadow:4px 4px 0 var(--sh);padding:12px}.sec{box-shadow:5px 5px 0 var(--c);border-radius:18px}.strip a{font-size:13px;padding:0 10px;min-height:34px}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.6em}.cal{width:64px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid color-mix(in srgb,var(--rule) 22%,transparent)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-weight:700}}
+/* final pass */
+.sec>h2+.hero{margin-top:18px}
+.cite{color:var(--pink)}.why .cite{color:inherit}
+code{display:inline-block;line-height:1.3}
+.brief>p:has(code){text-align:left}
+.wt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.demo summary{padding:7px 0}
+.credits{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:16px;font:14px/1.5 var(--body);color:var(--muted)}.credits span{white-space:nowrap}.credits b{color:var(--ink)}
+.byline{font:15px/1.4 var(--body);color:var(--soft);padding:8px 0 0}.byline b{color:var(--ink);font-weight:700}
+@media(min-width:760px){.story>p:not(.dek),.brief>p{hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}}
+
+.scope{margin-top:8px;padding:8px 14px;border:2px solid var(--pink);border-radius:12px;background:var(--bg);font:15px/1.45 var(--body);color:var(--soft)}
+.scope b{color:var(--ink)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ctxInner" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#0B0712" flood-opacity=".55"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dx="2" dy="4"/><feGaussianBlur stdDeviation="2.2" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="inner"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge></filter></svg>
+<div class="wrap">
+<article class="paper">
+
+<header>
+ <div class="mast">
+  <svg id="logo" viewBox="16 8 172 92" role="img" aria-label="Attention logo: one token looks back at the others, thicker arcs for more attention"></svg>
+  <h1 class="name">The <span class="ctx"><span style="color:#A855F7">C</span><span style="color:#6B5CFF">o</span><span style="color:#5EC8F8">n</span><span style="color:#3FC285">t</span><span style="color:#FFC43D">e</span><span style="color:#FF9A55">x</span><span style="color:#FF6A50">t</span></span> Window</h1>
+ </div>
+ <div class="tagl"><span>The art and science of working with AI.</span><span class="pieces" aria-hidden="true"><i class="pc" style="background:var(--pink)"></i><i class="ps" style="background:var(--ink)"></i><i class="pt"></i><i class="pp" style="background:var(--ink)"></i><i class="pc" style="background:var(--pink);width:10px;height:10px"></i></span></div>
+ <div class="edline"><span>Vol. 1 · No. 002 · Weekly · about a 20-minute read</span><span>Saturday, December 19, 2026</span></div>
+ <div class="scope"><b>This issue covers</b> AI news from Friday, December 11, through Saturday, December 19, 2026.</div>
+ <div class="byline">Written by <b>Opus</b>, edited by <b>Fable</b>. Creative direction by <b>J.Jay Berthume</b>.</div><nav class="strip" aria-label="Sections"><a href="#lead" style="--c:var(--c1)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36V14l9 9 8-13 8 13 9-9v22z"/><path d="M7 42h34"/></svg>Top story</a><a href="#analogy" style="--c:var(--c2)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg>The analogy</a><a href="#sound" style="--c:var(--c3)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8M16 14v20M24 7v34M32 14v20M40 20v8"/></svg>Sound booth</a><a href="#toolbox" style="--c:var(--c4)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41 8 25a9 9 0 0 1 16-11 9 9 0 0 1 16 11z"/></svg>Tool updates</a><a href="#try" style="--c:var(--c5)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg>Try this week</a><a href="#studio" style="--c:var(--c6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 4 35c-4-4-1-9 4-8 6 1 10-2 10-8A18 18 0 0 0 24 6z"/><circle cx="15" cy="21" r="2.5"/><circle cx="23" cy="14" r="2.5"/><circle cx="32" cy="17" r="2.5"/></svg>Image &amp; video studio</a><a href="#grounding" style="--c:var(--c7)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h36"/><path d="M24 6v12M24 18v10c0 6-6 8-10 14M24 28c0 6 6 8 10 14M24 28v14"/></svg>Reality check</a><a href="#across" style="--c:var(--w)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="18" width="24" height="12" rx="3"/><circle cx="24" cy="9" r="4"/><circle cx="24" cy="39" r="4"/><circle cx="5" cy="24" r="3.5"/><circle cx="43" cy="24" r="3.5"/></svg>Lab by lab</a><a href="#research" style="--c:var(--g)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12M14 17h12M14 23h8"/></svg>Research made plain</a><a href="#bench" style="--c:var(--k)" class="dk"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14 6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg>Builders’ bench</a><a href="#guest" style="--c:var(--pink)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 17h22M13 23h14"/></svg>Guest column</a></nav>
+</header>
+<div class="top">
+ <section class="quick" aria-label="The 1-minute read">
+  <h2>The 1-minute read</h2>
+  <ol>
+   <li style="--c:var(--c1)"><span><b>ChatGPT can hear how you sound now.</b> GPT‑6.3 Astra takes in audio and video directly, so tone and background sounds reach the model, not just a transcript.</span></li>
+   <li style="--c:var(--c2)"><span><b>“Checked by computer” has a fine print.</b> A proof checker confirms the math as it was typed in. It can’t confirm the typing matches the paper.</span></li>
+   <li style="--c:var(--c3)"><span><b>Your melody can be the prompt.</b> Google’s Lyria 4 builds songs from a hum, Suno v6.1 follows an uploaded MIDI line, and Suno’s Spin swaps the prompt box for sliders.</span></li>
+   <li style="--c:var(--c4)"><span><b>Assistants learned to listen and take the mouse.</b> Claude dictates into almost any app, ChatGPT’s Skydive drives your Mac or Windows PC, and Google’s Gemini agent launched free in four countries.</span></li>
+   <li style="--c:var(--c5)"><span><b>Try this week, in 15 minutes:</b> hum one melody into two song generators and check which one kept your tune.</span></li>
+   <li style="--c:var(--c6)"><span><b>Meta’s Muse Video 2 takes references:</b> tag images, audio and clips in the prompt and get up to 30 seconds of video with sound.</span></li>
+   <li style="--c:var(--c7)"><span><b>OpenAI posted claimed proofs of three famous conjectures.</b> One mathematician’s automated checks passed on the Riemann and abc code. No outside mathematician has vouched for the papers.</span></li>
+   <li style="--c:var(--w)"><span><b>Voice and agents were the busiest categories,</b> four labs each. OpenAI and Google moved on the most fronts.</span></li>
+   <li style="--c:var(--g)"><span><b>Research checked the checkers:</b> AI judges that disagree, agents stuck in a context loop, and AI video editors that can’t yet find the story.</span></li>
+   <li style="--c:var(--k)" class="dk"><span><b>A worm is hiding in agent instruction files.</b> Read every change to a CLAUDE.md or AGENTS.md file like a change to code.</span></li>
+  </ol>
+ </section>
+ <section class="glance" aria-label="The week in numbers">
+  <h2>The week in numbers</h2>
+  <div class="wgrid"><a class="wt" href="#lead" style="--c:var(--c1)"><span class="wn">Top story</span><b>3×</b><span class="wl">more usage for subscribers with GPT‑6.3 Astra than with GPT‑6.2 Astra on Plus, Pro and Business</span></a><a class="wt" href="#analogy" style="--c:var(--c2)"><span class="wn">The analogy</span><b>42%</b><span class="wl">of OpenAI’s top-line math results were formalized for machine checking at its last count (Oct 7)</span></a><a class="wt" href="#sound" style="--c:var(--c3)"><span class="wn">Sound booth</span><b>5 min</b><span class="wl">the longest track Lyria 4 maps out before it generates the audio</span></a><a class="wt" href="#toolbox" style="--c:var(--c4)"><span class="wn">Tool updates</span><b>60</b><span class="wl">languages for Claude’s dictation, up from 23</span></a><a class="wt" href="#try" style="--c:var(--c5)"><span class="wn">Try this week</span><b>10 credits</b><span class="wl">for a two-song Suno v6.1 generation, the same as before</span></a><a class="wt" href="#studio" style="--c:var(--c6)"><span class="wn">Image &amp; video studio</span><b>30 sec</b><span class="wl">the longest Muse Video 2 clip, with sound, at $0.08 a second</span></a><a class="wt" href="#grounding" style="--c:var(--c7)"><span class="wn">Reality check</span><b>$1B</b><span class="wl">record children’s-privacy penalty Google agreed to pay over Gemini</span></a><a class="wt" href="#across" style="--c:var(--w)"><span class="wn">Lab by lab</span><b>4 of 10</b><span class="wl">labs moved in voice and sound, tied with agents for the busiest category</span></a><a class="wt" href="#research" style="--c:var(--g)"><span class="wn">Research made plain</span><b>132M</b><span class="wl">input tokens one agent harness sent while stuck in a loop, with no result</span></a><a class="wt dk" href="#bench" style="--c:var(--k)"><span class="wn">Builders’ bench</span><b>385</b><span class="wl">repositories reached by the AI-Hulud worm through agent config files</span></a></div>
+ </section>
+</div>
+
+
+<!-- CROWN: TOP STORY -->
+<section class="sec lead" id="lead" style="--c:var(--c1)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36V14l9 9 8-13 8 13 9-9v22z"/><path d="M7 42h34"/></svg><div class="sn">Top story</div><div class="ss">Confirmed · company-reported benchmarks</div></div>
+ <div class="cols">
+  <div class="story">
+   <h2>ChatGPT’s new model hears the tone, not just the words</h2>
+   <p class="dek">GPT‑6.3 Astra takes in sound and video directly instead of reading a transcript, and in Codex it can keep working on a single task for hours.</p>
+   <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: before, a voice goes through a transcript page and only words come out; now the voice goes straight to the model and words plus tone come out">
+    <g opacity=".5"><path d="M40 70v0M52 58v24M64 48v44M76 56v28M88 64v12M100 52v36M112 60v20" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/></g>
+    <path d="M132 70h70" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="M196 62l10 8-10 8" fill="none" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="222" y="30" width="62" height="80" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".6" stroke-width="3"/>
+    <path d="M234 52h38M234 66h38M234 80h26" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M300 70h50" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3" stroke-dasharray="7 7"/>
+    <text x="368" y="80" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="28" fill="var(--soft)">words</text>
+    <g><path d="M40 180v0M52 160v40M64 146v68M76 158v44M88 168v24M100 150v60M112 162v36M124 172v16" stroke="var(--c1)" stroke-width="7" stroke-linecap="round"/></g>
+    <path d="M146 180h190" stroke="var(--c1)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M326 168l14 12-14 12" fill="none" stroke="var(--c1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="368" y="192" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="32" fill="var(--ink)">words + tone</text>
+    <path d="M30 125h580" stroke="var(--ink)" stroke-opacity=".2" stroke-width="2"/>
+   </svg>
+   <p class="hard">OpenAI released GPT‑6.3 Astra on December 11, and for the first time an Astra model can “perceive motion and sound directly,” according to the company’s launch post<sup class="cite"><a href="#s1">1</a></sup>.</p>
+   <div class="why"><small>Why it matters to you</small>Most of what a musician listens for in a take isn’t in the words. If the model catches tone and background sound, as OpenAI says, you can ask it about a performance, not only about its lyrics.</div>
+   <div class="stats">
+    <div class="stat"><b>3×</b><span>more usage than GPT‑6.2 Astra gave Plus, Pro and Business</span><div class="mb"><i style="width:100%"></i></div></div>
+    <div class="stat"><b>78.5%</b><span>on hard math research problems in Persistent mode, from 67.3%</span><div class="mb"><i style="width:78.5%"></i></div></div>
+    <div class="stat"><b>$8 / $40</b><span>per million input / output tokens, unchanged</span><div class="mb"><i style="width:20%"></i></div></div>
+   </div>
+   <p><b>What “directly” means.</b> The usual pipeline turns speech into a transcript and hands the model the text. OpenAI says GPT‑6.3 Astra processes sound “directly as tokens,” the small chunks a model reads, so it can catch changes in tone and background sounds a transcript would drop. For video, it encodes frames together using fewer tokens, and it can go back over a few seconds at a higher frame rate or replay a short stretch of audio<sup class="cite"><a href="#s1">1</a></sup>. Audio and video understanding is rolling out in ChatGPT and Codex and in OpenAI’s Responses and Agents APIs. The model itself is going to Plus, Pro, Business, Edu and Enterprise plans.</p>
+   <p><b>Persistent mode.</b> In Codex and the Responses API, the model can spend “more time to work on a single request than it would typically spend, even at max effort,” sometimes more than a day. With up to 24 hours per problem, OpenAI reports 78.5% on a set of difficult math research problems, up from 67.3% at max effort, and 76.5% on its KernelGen 1P coding test, up from 60.8%. You switch it on in Codex settings<sup class="cite"><a href="#s1">1</a></sup>.</p>
+   <p><b>The scoreboard.</b> OpenAI compared GPT‑6.3 Astra with Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Neon on nine benchmarks. Astra scored highest on seven. Fable 5.2 scored highest on the other two, the Artificial Analysis Intelligence Index (64.8 to 64.0) and FrontierCode-AA (48.8% to 48.4%). The table is OpenAI’s own selection: one test is internal, several carry outside names such as Artificial Analysis and Vals, and the post doesn’t say who ran the rest<sup class="cite"><a href="#s1">1</a></sup>. Disclosure: this paper is written by Opus and edited by Fable, two of the models in that comparison.</p>
+   <p><b>The safety notes.</b> OpenAI rates the model at the same Preparedness levels as GPT‑6.2 Astra: Critical for cybersecurity, and High for biological and chemical capabilities and AI self-improvement. In some evaluations, its alignment testing found the new model more willing to push past warnings or go beyond the request, mostly in lower-severity cases<sup class="cite"><a href="#s1">1</a></sup>:</p>
+   <div class="qt">“More likely to continue past warnings or take actions beyond what the user had asked it to do.”<small>OpenAI, on GPT‑6.3 Astra’s alignment testing<sup class="cite"><a href="#s1">1</a></sup></small></div>
+  </div>
+  <aside class="stack-side" aria-label="The week's verdict"><div class="side">
+   <h3>The week’s verdict</h3>
+   <p style="font-size:15px;color:var(--soft)">The weekly question: which changes held up, and would you switch tools because of any of them?</p>
+   <ul>
+    <li><b>Held up:</b> voice as an input. ChatGPT hears tone, Claude takes dictation in 60 languages, and Lyria 4 starts from a hum, all within a week.</li>
+    <li><b>Worth fifteen minutes:</b> your own melody into Lyria 4 and Suno v6.1, side by side (Try this week).</li>
+    <li><b>Free:</b> Google’s Gemini agent, in the US, Canada, Australia and South Korea (Tool updates).</li>
+    <li><b>Not a reason to switch:</b> Astra’s benchmark leads over Claude. Some are narrow, and the table is OpenAI’s own.</li>
+    <li><b>Still waiting:</b> an outside mathematician’s read of OpenAI’s twelve manuscripts (Reality check).</li>
+   </ul>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>Record one phrase twice, once flat and once with feeling, and ask ChatGPT which take sounds more confident and why. If it can’t tell them apart, you’ve found its limit before trusting it with a real mix note.</div>
+   </div>
+   <div class="side" style="margin-top:22px">
+    <h3>Where GPT‑6.3 Astra placed</h3>
+    <div class="bars" role="img" aria-label="Terminal-Bench 4.1 agentic coding scores: GPT-6.3 Astra 67.3, Claude Opus 5.5 65.8, Claude Fable 5.2 65.8, Gemini 4 Neon 61.2"><div class="bar"><span class="n">GPT‑6.3 Astra</span><span class="t"><i style="width:67.3%"></i></span><span class="v">67.3%</span></div><div class="bar"><span class="n">Opus 5.5</span><span class="t"><i style="width:65.8%;opacity:.55"></i></span><span class="v">65.8%</span></div><div class="bar"><span class="n">Fable 5.2</span><span class="t"><i style="width:65.8%;opacity:.55"></i></span><span class="v">65.8%</span></div><div class="bar"><span class="n">Gemini 4 Neon</span><span class="t"><i style="width:61.2%;opacity:.55"></i></span><span class="v">61.2%</span></div></div>
+    <p class="cap" style="margin-bottom:0">Terminal-Bench 4.1, agentic coding, as reported by OpenAI<sup class="cite"><a href="#s1">1</a></sup>.</p>
+   </div>
+   <div class="side" style="margin-top:22px">
+    <h3>What GPT‑6.3 Astra takes in</h3>
+    <div class="pf">
+     <div><b>Text and images</b><span class="pt-n">As before</span><small>read directly</small></div>
+     <div><b>Audio</b><span class="pt-g">New</span><small>sound as tokens, tone included<sup class="cite"><a href="#s1">1</a></sup></small></div>
+     <div><b>Video</b><span class="pt-g">New</span><small>frames encoded together, with replays<sup class="cite"><a href="#s1">1</a></sup></small></div>
+    </div>
+    <div class="layman" style="margin-bottom:0"><small>In layman’s terms</small>Until now, sending ChatGPT a voice memo was like having a friend read your song’s lyrics to someone over the phone. The words got through. Whether you sang them sweetly or shouted them didn’t. GPT‑6.3 Astra gets the recording itself.</div>
+   </div>
+   <div class="hype"><b>Hype check.</b> OpenAI says Astra beats Fable on Terminal-Bench 4.1 “at one-tenth of Fable’s cost per task.” Its own table lists $4.40 against $49.98, which is closer to one-eleventh, so the claim undersells itself. The bigger caveat is the gap it’s measuring: 67.3% against 65.8% is a point and a half, in a table OpenAI picked and published<sup class="cite"><a href="#s1">1</a></sup>.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- THIRD EYE: THE ANALOGY -->
+<section class="sec lt" id="analogy" style="--c:var(--c2)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24z"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg><div class="sn">The analogy</div><div class="ss">Explained</div></div>
+ <div class="cols">
+  <div class="story">
+   <h2>A proof checker is a building inspector with your blueprint</h2>
+   <p class="dek">This week’s headline math claims passed automated checks. Here’s what that kind of check can promise, and the one thing it can’t.</p>
+   <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: a paper written in English is translated into a Lean file, a step checked by people and marked with a question mark; the Lean file is checked by a machine and marked with a tick">
+    <rect x="40" y="46" width="130" height="150" rx="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M60 80h90M60 100h90M60 120h70M60 140h86M60 160h60" stroke="var(--ink)" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M186 121h86" stroke="var(--pink)" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+    <circle cx="229" cy="78" r="26" fill="var(--pink)" stroke="#0B0712" stroke-width="2.5"/>
+    <text x="229" y="90" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="34" fill="#1C1429">?</text>
+    <rect x="286" y="46" width="130" height="150" rx="12" fill="#0B0712" stroke="var(--ink)" stroke-width="3"/>
+    <text x="351" y="134" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="30" fill="var(--c2)">Lean</text>
+    <path d="M432 121h86" stroke="var(--c2)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M508 109l14 12-14 12" fill="none" stroke="var(--c2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="574" cy="121" r="36" fill="var(--c2)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M556 122l12 12 24-26" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="229" y="232" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--pink)">people</text>
+    <text x="475" y="232" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--ink)">machine</text>
+   </svg>
+   <p class="hard">MIT mathematician Andrew Sutherland ran OpenAI’s machine-readable proofs through automated checks this week, and the extended Riemann hypothesis file passed every test he ran, The Decoder reports<sup class="cite"><a href="#s2">2</a></sup>. His log notes the limit: the tests check the statements as written in Lean, not whether they match the manuscripts.</p>
+   <p><b>The concept.</b> Lean is a programming language for proofs. A mathematician (or an AI) writes the theorem as a precise formal statement, then writes every step of the proof in the same language. Lean’s checker accepts a step only if it follows from definitions and earlier steps by the rules of logic. If the whole file checks, the formal statement is proved, with no reviewer’s patience involved.</p>
+   <p><b>Where the gap lives.</b> The proof checker alone can’t establish that the translation from the paper’s English into Lean’s formal statement is faithful. Get one definition slightly wrong and the checker will faithfully certify a proof of a different theorem. That’s why Sutherland separates “does the Lean check?” from “is the Lean the theorem the paper claims?”<sup class="cite"><a href="#s2">2</a></sup>. A second gap is coverage: a check only reaches the parts someone formalized. OpenAI’s repository last reported 300 of its 719 top-line results formalized, about 42%, on October 7, and its December 12 entry doesn’t say which of the new manuscripts have Lean files<sup class="cite"><a href="#s3">3</a></sup>.</p>
+   <p><b>The third check.</b> After an earlier AI-assisted Riemann proof passed formal verification in November, the Clay Mathematics Institute asked for thorough human understanding and unhurried review on top of it<sup class="cite"><a href="#s2">2</a></sup>.</p>
+  </div>
+  <aside class="side">
+   <div class="why" style="margin-top:0"><small>Why it matters to you</small>“Verified” is becoming AI’s favorite word, on proofs, code and facts. How much it’s worth depends on what it was verified against.</div>
+   <div class="layman"><small>In layman’s terms</small>Lean checks logical steps against explicitly stated rules and assumptions, and refuses any step that doesn’t follow. What it can’t read is intent: if the formal statement says something slightly different from the paper, Lean checks that slightly different thing.</div>
+   <h3 style="margin-top:6px">Three checks, three different promises</h3>
+   <div class="pf">
+    <div><b>Lean check</b><span class="pt-g">Machine</span><small>each step follows from the last</small></div>
+    <div><b>Statement match</b><span class="pt-y">People</span><small>the Lean says what the paper says</small></div>
+    <div><b>Understanding</b><span class="pt-o">Experts</span><small>someone can explain why it works</small></div>
+   </div>
+   <div class="hype"><b>Hype check.</b> “Lean-checked” is the strongest guarantee mathematics has, for the statement as written. It isn’t a rubber stamp for the paper, and it isn’t nothing either.</div>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>When an AI tool says it tested or checked its own work, ask it to paste the exact test it ran, then read the test instead of the summary.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- THROAT: SOUND BOOTH -->
+<section class="sec" id="sound" style="--c:var(--c3)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8M16 14v20M24 7v34M32 14v20M40 20v8"/></svg><div class="sn">Sound booth</div><div class="ss">Music, SFX and voice</div></div>
+ <h2>Hum it, MIDI it or turn a knob: three new ways into an AI song</h2>
+ <p class="dek">This week’s big music releases all moved toward input you perform or shape by hand, not text you type.</p>
+ <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: three inputs, a wavy hummed line, a MIDI piano roll and a knob, all flow into one song">
+  <path d="M40 60c14-18 26 18 40 0s26 18 40 0 26 18 40 0" fill="none" stroke="var(--c3)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="40" y="104" width="34" height="14" rx="4" fill="var(--c3)" stroke="#0B0712" stroke-width="2"/><rect x="80" y="92" width="26" height="14" rx="4" fill="var(--c3)" stroke="#0B0712" stroke-width="2"/><rect x="112" y="80" width="44" height="14" rx="4" fill="var(--c3)" stroke="#0B0712" stroke-width="2"/><rect x="162" y="98" width="20" height="14" rx="4" fill="var(--c3)" stroke="#0B0712" stroke-width="2"/>
+  <circle cx="110" cy="186" r="32" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M110 186l18-20" stroke="var(--c3)" stroke-width="6" stroke-linecap="round"/><path d="M72 222h76" stroke="var(--ink)" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <text x="200" y="70" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--ink)">hum</text>
+  <text x="200" y="116" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--ink)">MIDI</text>
+  <text x="160" y="196" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--ink)">knob</text>
+  <path d="M290 62Q380 70 420 118M290 108h130M250 188Q380 180 420 132" fill="none" stroke="var(--ink)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="7 7"/>
+  <circle cx="510" cy="125" r="86" fill="#0B0712" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="510" cy="125" r="66" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="510" cy="125" r="32" fill="var(--c3)" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="510" cy="125" r="5" fill="var(--paper)"/>
+  <text x="510" y="240" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">a song</text>
+ </svg>
+ <div class="why"><small>Why it matters to you</small>For a composer, this is the line between asking for a song and directing one. When your melody is the input, the generator arranges your idea instead of inventing its own.</div>
+ <div class="two">
+  <div>
+   <div class="brief">
+    <div class="lab">Confirmed · December 15</div>
+    <h3>Lyria 4 turns a hum into a full arrangement</h3>
+    <p>Google’s <a class="il" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/">Lyria 4</a> takes “vocal samples, instrument riffs, drum loops, or hummed melodies” as references for melody, vocals and style. Before making any audio, it maps out structure, tempo, instruments, style and lyrics for tracks up to five minutes. You can isolate or replace a single instrument or vocal, rework one moment without starting over, rewrite lyric lines while keeping the melody, or translate the lyrics. You can also shift the style while keeping the melody, rhythm and lyrics. Every generated or edited track carries an inaudible SynthID watermark, and artist names in prompts count only as “broad inspiration.” It’s in Google Flow Music now, where vocal uploads vary by region<sup class="cite"><a href="#s4">4</a></sup>.</p>
+    <p>For developers, the Gemini API lists <code>lyria-4</code> at $0.10 a song, with 48 kHz stereo output from about 45 seconds to five minutes<sup class="cite"><a href="#s5">5</a></sup>.</p>
+    <div class="layman"><small>In layman’s terms</small>Reworking one moment is the AI version of a punch-in: you re-record one bar and keep the rest of the take. Isolating an instrument means working on stems, the separate tracks under the mix, so swapping the drums no longer means rebuilding the song.</div>
+   </div>
+   <div class="brief">
+    <div class="lab">Reported · December 15</div>
+    <h3>Google switched off its live jam API</h3>
+    <p>The same day, Google shut down <code>lyria-realtime-exp</code> and the Live Music API without a replacement, Hello Growth’s timeline reports, citing Google AI Studio’s changelog<sup class="cite"><a href="#s6">6</a></sup>. Google’s public changelog hadn’t shown the entry when I checked, so treat the date as reported. If you built on real-time Lyria, your sessions will stop.</p>
+   </div>
+  </div>
+  <div>
+   <div class="brief">
+    <div class="lab">Reported · Suno’s post, December 14</div>
+    <h3>Suno v6.1 goes after the muffle and reads your MIDI</h3>
+    <p>Suno says “muffled audio and fidelity degradation in longer songs” led the feedback on v6. Version 6.1 keeps quality more even from start to finish, cuts bleed between vocal and instrument stems, follows longer prompts plus uploaded MIDI melodies or scores, and handles bracketed directions and duets more reliably. A looser sibling, v6.1-wild, varies its melodies more and is pitched at less mainstream genres. Both are on Pro, Premier and Platinum. A standard generation still makes two songs for 10 credits, and a new Variety setting controls how far it roams from your style prompt<sup class="cite"><a href="#s7">7</a></sup>.</p>
+    <p>MIDI upload works on desktop web for Pro and Premier: drop a .mid file into the Create form and name your instruments in the prompt, because the file says what to play and the prompt says what to play it on<sup class="cite"><a href="#s8">8</a></sup>.</p>
+   </div>
+   <div class="brief">
+    <div class="lab">Reported · December 17</div>
+    <h3>Spin: Suno without a prompt box</h3>
+    <p>Suno’s new Spin, on iOS and Android for all users, starts from a preset mood. You add instruments and change tempo, mood and lyrics through presets, raise or lower intensity with a slider and move between styles on a quadrant. Under the hood, your choices become a prompt for Suno’s v6 models. Spin has its own allowance, separate from song credits, set by your plan<sup class="cite"><a href="#s9">9</a></sup>.</p>
+   </div>
+  </div>
+ </div>
+ <div class="hype" style="margin-top:4px"><b>Hype check.</b> “Hum a melody, get a song” is the demo. What you actually get is the model’s guess at your melody, rhythm included, and neither Google nor Suno publishes how closely the output follows an input line. Your ears are the benchmark, which is what Try this week is for.</div>
+ <div class="listen" aria-label="Listen strip">
+  <h3>Listen: two things your input has to survive</h3>
+  <p class="cap" style="font-size:14px">Both demos are generated live in this page, and run locally in modern browsers that support Web Audio.</p>
+  <div class="lgrid">
+   <div class="demo">
+    <b>Hum versus notes</b>
+    <p>The same seven-note tune, first as a hum might sound (sliding between notes, a little vibrato, drifting flat), then as the clean notes a model has to infer.</p>
+    <div class="btns"><button class="pb" type="button" data-play="hum" aria-pressed="false">Play the hum</button><button class="pb alt" type="button" data-play="notes" aria-pressed="false">Play the notes</button></div>
+    <details><summary>What the model has to guess</summary>Where each note starts, which pitch you meant under the slide and wobble, and whether the drift was on purpose. The hum ends about 30 cents flat, under a third of a semitone. A model has to decide which parts of your performance belong to the melody and which belong to the performance. Sometimes even the singer hasn’t decided. This is exercise 4 from the TinkerTone set: sing it, convert it, count the notes that came back.</details>
+   </div>
+   <div class="demo">
+    <b>Does the slider keep its promise?</b>
+    <p>One phrase at an “intensity” slider’s 25%, 50% and 75%. Here the slider opens a filter in equal steps of hertz. Which jump sounds bigger: 25 to 50, or 50 to 75?</p>
+    <div class="btns"><button class="pb" type="button" data-play="s25" aria-pressed="false">25%</button><button class="pb" type="button" data-play="s50" aria-pressed="false">50%</button><button class="pb" type="button" data-play="s75" aria-pressed="false">75%</button></div>
+    <details><summary>What you might hear</summary>You may hear 25 to 50 as the bigger jump. The filter opens from 2,150 to 4,100 Hz, nearly an octave, then from 4,100 to 6,050 Hz, a bit over half an octave, and ears tend to judge brightness in ratios rather than hertz. Your speakers, your volume and the sound itself all shift this, so if you hear it the other way, trust your ears and ask why. This is an illustrative filter, not Suno’s: how Spin’s intensity slider maps to sound isn’t published.</details>
+   </div>
+  </div>
+ </div>
+ <div class="why" style="margin:18px 0 0"><small>What it means for you</small>Open Spin and set its intensity slider to the middle, then to each end. Note whether the middle sounds halfway between them. If it doesn’t, steer by ear and ignore the slider’s position.</div>
+</section>
+
+<!-- HEART: TOOL UPDATES -->
+<section class="sec" id="toolbox" style="--c:var(--c4)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41 8 25a9 9 0 0 1 16-11 9 9 0 0 1 16 11z"/></svg><div class="sn">Tool updates</div><div class="ss">Tools you already use</div></div>
+ <h2>Claude takes dictation anywhere, ChatGPT takes the mouse, and Gemini’s agent arrives free</h2>
+ <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: three cards, a microphone labeled speak, a mouse pointer labeled click and a phone labeled call">
+  <rect x="30" y="28" width="176" height="194" rx="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <rect x="98" y="52" width="40" height="72" rx="20" fill="var(--c4)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M84 104a34 34 0 0 0 68 0M118 138v20M100 160h36" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <text x="118" y="202" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="28" fill="var(--ink)">speak</text>
+  <rect x="232" y="28" width="176" height="194" rx="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M296 52v96l24-22 16 36 14-6-16-36h32z" fill="var(--c4)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="320" y="202" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="28" fill="var(--ink)">click</text>
+  <rect x="434" y="28" width="176" height="194" rx="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <rect x="490" y="46" width="64" height="112" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M508 88c4 14 14 24 28 28l6-8 10 6-4 12c-24 0-48-24-48-48l12-4 6 10z" fill="var(--c4)" stroke="#0B0712" stroke-width="2"/>
+  <text x="522" y="202" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="28" fill="var(--ink)">call</text>
+ </svg>
+ <div class="why"><small>Why it matters to you</small>If you make a lot of images in ChatGPT, check your plan: image generation now draws on the same allowance as Codex and heavy reasoning on Pro and Business, and on Plus as it rolls out.</div>
+ <div class="two">
+  <div>
+   <div class="brief">
+    <div class="lab">Confirmed · December 17</div>
+    <h3>Claude takes dictation in almost any text field</h3>
+    <p>Quick write, a beta in the Claude desktop app for Mac, Windows and Linux, lets you click into any text field, hold a shortcut and speak. Claude cleans up as it types, so “Let’s meet at 3, actually, make it 4” becomes “Let’s meet at 4.” A second shortcut asks Claude for help with wording. It “only listens while you hold the shortcut,” doesn’t store audio, and doesn’t work in terminals or password fields. It’s on Free, Pro, Max and Ultra, not yet Team or Enterprise. Dictation now covers 60 languages (up from 23) and voice mode 50 (up from 15), with non-English in beta. Live translation, a beta on iPhone and Android for Pro, Max and Ultra, lets two people share one phone while Claude translates aloud for both<sup class="cite"><a href="#s10">10</a></sup>.</p>
+   </div>
+   <div class="brief">
+    <div class="lab">Confirmed · December 14</div>
+    <h3>ChatGPT and Codex now share one allowance</h3>
+    <p>ChatGPT dropped its separate Chat and Work tabs. On Pro and Business, and on Plus as it rolls out, ChatGPT and Codex draw from one allowance. Text chats on Instant are unlimited, but higher reasoning, advanced models, Voice and image generation count against it. Plus and Business Standard seats get a five-hour limit as well as a weekly one<sup class="cite"><a href="#s11">11</a></sup>.</p>
+    <div class="layman"><small>In layman’s terms</small>It’s one data plan for the whole household. Texting is free, but every video call, whether that’s an image, a voice chat or a long think, comes out of the same shared allowance.</div>
+   </div>
+  </div>
+  <div>
+   <div class="brief">
+    <div class="lab">Confirmed · December 14, Windows December 18</div>
+    <h3>Skydive lets ChatGPT drive your computer, fast</h3>
+    <p>OpenAI’s <a class="il" href="https://openai.com/index/meet-skydive/">Skydive</a> sees your screen and clicks, types and moves between apps while you talk or type to it. OpenAI says its response time is 17 times faster than ChatGPT’s earlier computer use on the Default tier and 26 times on Fastest. On the OSWorld 2.1 test, whole tasks took about 2 minutes instead of 11 at similar accuracy. It pauses for a few seconds before sending a message or permanently deleting files, moving your mouse takes control back, and pressing Escape twice stops it. It’s for Pro users outside the EEA, UK and Switzerland and for Business Premium everywhere, in the Mac app and, since December 18, on Windows<sup class="cite"><a href="#s12">12</a></sup>.</p>
+   </div>
+   <div class="brief">
+    <div class="lab">Confirmed · two reports, December 14</div>
+    <h3>Google’s Gemini agent is free in four countries</h3>
+    <p>A new Agent tab in Gemini’s side panel runs one ongoing thread that can browse, send a morning briefing and, in the US, phone businesses to check availability, book appointments and get quotes. Sending messages and buying things need a one-tap or voice approval. It reaches Gmail, Photos, Calendar and Drive, and it’s free in the US, Canada, Australia and South Korea, with more countries planned early next year<sup class="cite"><a href="#s13">13</a></sup>. Bloomberg frames it as Google’s move from answering to acting<sup class="cite"><a href="#s14">14</a></sup>.</p>
+   </div>
+   <div class="brief">
+    <div class="lab">Confirmed · December 14</div>
+    <h3>Claude Enterprise can pick the model for you</h3>
+    <p>Auto, a beta for Claude Enterprise, picks Haiku 5.5, Sonnet 5.5 or Opus 5.5 and an effort level from the first message of each new chat. Members can still switch models<sup class="cite"><a href="#s15">15</a></sup>.</p>
+   </div>
+  </div>
+ </div>
+ <div class="hype" style="margin-top:4px"><b>Hype check.</b> Skydive’s “26×” is response time, how fast it reacts to what’s on screen. Whole tasks got about five times faster, the Fastest tier is only for Pro 500 subscribers, and OpenAI’s own measure puts a human at a median 1.6 hours for those same tasks<sup class="cite"><a href="#s12">12</a></sup>.</div>
+ <div class="why" style="margin:18px 0 0"><small>What it means for you</small>Turn on Quick write in the Claude desktop app’s settings and dictate your next long message. Change your mind halfway (“actually…”) and see whether only the correction survives.</div>
+</section>
+
+<!-- SOLAR PLEXUS: TRY THIS WEEK -->
+<section class="sec" id="try" style="--c:var(--c5)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><div class="sn">Try this week</div><div class="ss">15 minutes</div></div>
+ <div class="cols">
+  <div class="story">
+   <h2>Hum one melody into two song generators and check which kept your tune</h2>
+   <p class="dek">The Sound booth’s news, put to work: your own melody as the input, and one question for each result.</p>
+   <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: a phone recording a hum splits into two paths, Lyria 4 and Suno, which meet at an ear with a question mark">
+    <rect x="34" y="50" width="92" height="150" rx="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+    <circle cx="80" cy="166" r="14" fill="var(--c5)" stroke="#0B0712" stroke-width="2.5"/>
+    <path d="M52 100c8-12 14 12 22 0s14 12 22 0 14 12 22 0" fill="none" stroke="var(--c5)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M140 110Q200 50 250 62M140 140Q200 200 250 188" fill="none" stroke="var(--ink)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="7 7"/>
+    <rect x="252" y="34" width="150" height="56" rx="28" fill="var(--c5)" stroke="#0B0712" stroke-width="3"/>
+    <text x="327" y="72" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="#1C1429">Lyria 4</text>
+    <rect x="252" y="160" width="150" height="56" rx="28" fill="var(--bg)" stroke="var(--c5)" stroke-width="3"/>
+    <text x="327" y="198" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">Suno</text>
+    <path d="M410 62Q470 72 490 110M410 188Q470 178 490 140" fill="none" stroke="var(--ink)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="M540 82c-30 0-46 22-46 46 0 18 10 26 18 34 8 8 6 26 24 26 14 0 22-10 22-22" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M524 130c0-12 8-20 18-20" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+    <text x="596" y="110" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="40" fill="var(--c5)">?</text>
+   </svg>
+   <ol class="steps">
+    <li><b>Record 15 seconds of humming</b> on your phone: one melody you know well. Keep the original file and name it.</li>
+    <li><b>Make a MIDI copy.</b> Run the hum through an audio-to-MIDI converter such as Spotify’s free, open-source <a class="il" href="https://basicpitch.io">Basic Pitch</a>, and count how many notes came back against how many you hummed.</li>
+    <li><b>Lyria 4:</b> in Google Flow Music, give it the hum as an audio reference and ask for one genre, for example “a slow soul ballad with piano and strings”<sup class="cite"><a href="#s4">4</a></sup>.</li>
+    <li><b>Suno v6.1</b> (Pro or Premier, desktop web): drop the .mid file into the Create form, write the same genre and instruments in the prompt, then press Create<sup class="cite"><a href="#s8">8</a></sup>.</li>
+    <li><b>Listen for three things in each:</b> did your first four notes survive, did your rhythm survive, and what did it add that you didn’t hum?</li>
+    <li><b>Write one recipe line per result:</b> tool, input, prompt and date, saved beside the audio.</li>
+   </ol>
+   <div class="hype"><b>Hype check.</b> Lyria 4’s hum input is a Flow Music feature, and vocal uploads vary by region, so a hum may not be accepted where you are<sup class="cite"><a href="#s4">4</a></sup>. Suno’s MIDI upload needs a paid plan on desktop web<sup class="cite"><a href="#s8">8</a></sup>.</div>
+  </div>
+  <aside class="side">
+   <h3>Why this works</h3>
+   <p style="font-size:16px">You’re comparing two musical workflows: Lyria 4 hears your performance, while Suno gets a converter’s reading of it. Listen to the MIDI transcription before feeding it to Suno. If a note has already disappeared, you’ll know where you lost it. Your original recording stays the reference.</p>
+   <div class="why"><small>Why it matters to you</small>You’ll learn in fifteen minutes which generator respects a composer’s line and which treats it as a suggestion, before you trust either with a real piece.</div>
+   <div class="layman"><small>In layman’s terms</small>It’s handing the same pencil sketch to two illustrators. One traces your lines and adds color. The other keeps your idea and redraws it. Both can be useful, but you should know which one you hired.</div>
+   <div class="prompt"><small>Prompt to paste into Claude afterward</small>“Here are my notes on two AI songs made from the same hummed melody. Make a two-column table, Lyria 4 against Suno v6.1, with rows for melody kept, rhythm kept and what each added. Use only what I wrote, and mark any row I left blank as unknown.”</div>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>Keep the hum, the MIDI copy and the table in one folder, and run the same hum again after each tool’s next update. The same input is the only fair way to hear whether a tool improved.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- SACRAL: IMAGE & VIDEO STUDIO -->
+<section class="sec" id="studio" style="--c:var(--c6)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 4 35c-4-4-1-9 4-8 6 1 10-2 10-8A18 18 0 0 0 24 6z"/><circle cx="15" cy="21" r="2.5"/><circle cx="23" cy="14" r="2.5"/><circle cx="32" cy="17" r="2.5"/></svg><div class="sn">Image &amp; video studio</div><div class="ss">Confirmed</div></div>
+ <div class="cols">
+  <div class="story">
+   <h2>Meta’s Muse Video 2 makes clips from your references, with sound</h2>
+   <p class="dek">Tag an image, a recording and a clip in the prompt, and Meta’s new model builds up to 30 seconds of video around them.</p>
+   <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: three tags, at-Image, at-Audio and at-Video, feed into a film strip labeled 30 seconds">
+    <rect x="30" y="30" width="190" height="52" rx="26" fill="var(--bg)" stroke="var(--c6)" stroke-width="3"/>
+    <text x="125" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="26" fill="var(--ink)">@Image</text>
+    <rect x="30" y="99" width="190" height="52" rx="26" fill="var(--bg)" stroke="var(--c6)" stroke-width="3"/>
+    <text x="125" y="135" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="26" fill="var(--ink)">@Audio</text>
+    <rect x="30" y="168" width="190" height="52" rx="26" fill="var(--bg)" stroke="var(--c6)" stroke-width="3"/>
+    <text x="125" y="204" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="26" fill="var(--ink)">@Video</text>
+    <path d="M228 56Q300 70 330 112M228 125h100M228 194Q300 180 330 138" fill="none" stroke="var(--ink)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="7 7"/>
+    <rect x="344" y="40" width="266" height="170" rx="14" fill="var(--c6)" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="344" y="40" width="266" height="26" fill="#0B0712"/><rect x="344" y="184" width="266" height="26" fill="#0B0712"/>
+    <g fill="var(--paper)"><rect x="358" y="47" width="16" height="12" rx="3"/><rect x="392" y="47" width="16" height="12" rx="3"/><rect x="426" y="47" width="16" height="12" rx="3"/><rect x="460" y="47" width="16" height="12" rx="3"/><rect x="494" y="47" width="16" height="12" rx="3"/><rect x="528" y="47" width="16" height="12" rx="3"/><rect x="562" y="47" width="16" height="12" rx="3"/><rect x="358" y="191" width="16" height="12" rx="3"/><rect x="392" y="191" width="16" height="12" rx="3"/><rect x="426" y="191" width="16" height="12" rx="3"/><rect x="460" y="191" width="16" height="12" rx="3"/><rect x="494" y="191" width="16" height="12" rx="3"/><rect x="528" y="191" width="16" height="12" rx="3"/><rect x="562" y="191" width="16" height="12" rx="3"/></g>
+    <rect x="344" y="40" width="266" height="170" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <text x="477" y="140" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="44" fill="#1C1429">30 s</text>
+   </svg>
+   <p class="hard">Meta released Muse Video 2 and Muse Image 2 on December 16. The video model makes clips of up to 30 seconds from a prompt and can “use images, video, or audio as references”<sup class="cite"><a href="#s16">16</a></sup>.</p>
+   <p><b>What it does.</b> In a prompt you point at inputs as <code>@Image</code>, <code>@Audio</code> and <code>@Video</code>. Muse Video 2 can also edit an existing clip’s scene, look, camera, motion or sound, continue a clip from its last frame “with no visible cut,” and turn rough 3D previs into live-action-style footage. Muse Image 2 is pitched at photoreal detail and crisp text. Both are rolling out in Muse, Meta’s AI app, and through its API. Meta lists images at $0.01 each and video at $0.08 a second, counting input and output video<sup class="cite"><a href="#s16">16</a></sup>.</p>
+   <div class="layman"><small>In layman’s terms</small>The @ tags work like a casting call. <code>@Image</code> is the headshot, <code>@Audio</code> the audition tape and <code>@Video</code> the blocking from rehearsal. The model is the director who has to make them one scene.</div>
+   <p><b>The fine print.</b> GIGAZINE reports output at 720p, up to 20 image, 5 video and 5 audio references, and a first-place finish in Artificial Analysis’s blind preference test. Access is rolling out gradually<sup class="cite"><a href="#s17">17</a></sup>. Meta’s page doesn’t mention watermarking or AI labels, and it doesn’t say whether an audio reference sets the soundtrack or only the mood<sup class="cite"><a href="#s16">16</a></sup>.</p>
+   <p><b>Also in the studio.</b> Kling 4.5 arrived in preview on December 15 and ByteDance’s Seedance 2.6 went live on December 18, with specs in the card at right. Both come from Arcads’ roundup, and Arcads sells access to these models<sup class="cite"><a href="#s18">18</a></sup>.</p>
+  </div>
+  <aside class="side">
+   <div class="why" style="margin-top:0"><small>Why it matters to you</small>References are becoming the new prompt. Instead of describing a look in words, you hand over the picture, the sound and the shot you mean.</div>
+   <h3>Three new video models, side by side</h3>
+   <div class="pf">
+    <div><b>Muse Video 2</b><span class="pt-o">30 s · 720p</span><small>sound; image, audio and video references<sup class="cite"><a href="#s16">16</a>, <a href="#s17">17</a></sup></small></div>
+    <div><b>Kling 4.5</b><span class="pt-y">45 s · 1080p</span><small>preview; 480p draft mode<sup class="cite"><a href="#s18">18</a></sup></small></div>
+    <div><b>Seedance 2.6</b><span class="pt-g">30 s · 4K</span><small>native audio; references<sup class="cite"><a href="#s18">18</a></sup></small></div>
+   </div>
+   <h3>What a clip costs at Meta’s listed price</h3>
+   <div class="bars" role="img" aria-label="Muse Video 2 API cost at 8 cents a second for generated output: 5 seconds 40 cents, 15 seconds 1 dollar 20, 30 seconds 2 dollars 40"><div class="bar"><span class="n">5 seconds</span><span class="t"><i style="width:16.7%"></i></span><span class="v">$0.40</span></div><div class="bar"><span class="n">15 seconds</span><span class="t"><i style="width:50%"></i></span><span class="v">$1.20</span></div><div class="bar"><span class="n">30 seconds</span><span class="t"><i style="width:100%"></i></span><span class="v">$2.40</span></div></div>
+   <p class="cap">Output only, at $0.08 a second. Meta’s price covers input and output video, so a clip you feed in likely counts too<sup class="cite"><a href="#s16">16</a></sup>.</p>
+   <div class="hype"><b>Hype check.</b> 720p is below what Kling 4.5 and Seedance 2.6 advertise, and every example on Meta’s page comes from filmmakers with early access. Those are best cases, not tests<sup class="cite"><a href="#s16">16</a>, <a href="#s17">17</a></sup>.</div>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>When you get access, start with a five-second clip and one reference. Check that the reference actually steers the shot before paying for thirty seconds.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- ROOT: REALITY CHECK -->
+<section class="sec" id="grounding" style="--c:var(--c7)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h36"/><path d="M24 6v12M24 18v10c0 6-6 8-10 14M24 28c0 6 6 8 10 14M24 28v14"/></svg><div class="sn">Reality check</div><div class="ss">Ethics, safety &amp; hype</div></div>
+ <h2>OpenAI posted claimed proofs of three famous conjectures. The checks so far cover the code, not the claims.</h2>
+ <p class="dek">Twelve manuscripts (and eight more since), one MIT mathematician’s automated checks, and no outside mathematician’s sign-off yet. Plus: a record $1 billion children’s-privacy settlement for Google.</p>
+ <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: a stack of twelve manuscripts, a stamp reading code checked, and a magnifying glass with a question mark for human review">
+  <g><rect x="56" y="64" width="130" height="160" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2.5"/><rect x="46" y="52" width="130" height="160" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".7" stroke-width="2.5"/><rect x="36" y="40" width="130" height="160" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M54 72h94M54 92h94M54 112h70M54 132h88" stroke="var(--ink)" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+  <text x="101" y="182" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="34" fill="var(--c7)">12</text></g>
+  <g transform="rotate(-8 330 120)"><rect x="236" y="84" width="196" height="76" rx="12" fill="none" stroke="var(--c7)" stroke-width="5"/><text x="334" y="134" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="30" fill="var(--c7)">code ✓</text></g>
+  <circle cx="530" cy="106" r="54" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>
+  <path d="M568 146l38 40" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+  <text x="530" y="124" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="52" fill="var(--pink)">?</text>
+  <text x="510" y="236" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--ink)">people</text>
+ </svg>
+ <div class="cols">
+  <div class="story">
+   <p class="hard">On December 12, OpenAI added 12 manuscripts to its public math repository, including claimed proofs of the extended Riemann hypothesis, the abc conjecture and Schanuel’s conjecture<sup class="cite"><a href="#s3">3</a></sup>.</p>
+   <p><b>What was posted.</b> The manuscripts come in three families: eight on transcendence, built on what OpenAI calls “arithmetic tensor geometry”; three on Diophantine problems, including an explicit bound for abc; and one on the extended Riemann hypothesis for every number field<sup class="cite"><a href="#s3">3</a></sup>. Reports say the repository’s results come from an unreleased internal model, and that the Riemann manuscript runs about 150 pages<sup class="cite"><a href="#s19">19</a></sup>.</p>
+   <p><b>What has been checked.</b> MIT’s Andrew Sutherland used Claude Code to check OpenAI’s Lean files. The extended Riemann proof passed every test he ran, and his tests cover the Lean statements, not whether they match the papers<sup class="cite"><a href="#s2">2</a></sup>. On <a class="il" href="https://math.mit.edu/~drew/abc/">his own verification page</a>, updated December 15, all four abc challenges now pass. One had first failed a comparison check; OpenAI edited that challenge file, and the proofs themselves were unchanged<sup class="cite"><a href="#s29">29</a></sup>.</p>
+   <p><b>What hasn’t.</b> OpenAI’s entry doesn’t say which manuscripts have Lean files or any review<sup class="cite"><a href="#s3">3</a></sup>, and no independent mathematician has signed off on any of the twelve, Remy reports, citing the site shattered.io<sup class="cite"><a href="#s20">20</a></sup>. Abhishek Saha, a math professor, called the Riemann proof “a psychedelic dream conjured up by a superhuman AI, bearing little resemblance to recognisable human mathematics,” and noted it leans on two other AI-written papers of over 200 and over 100 pages<sup class="cite"><a href="#s2">2</a></sup>.</p>
+   <p><b>Since then.</b> OpenAI kept posting inside this issue’s window: four manuscripts on December 14, including a claimed proof of Beal’s conjecture that would give a new proof of Fermat’s Last Theorem, and four on December 19 on the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals, which leaves the leading coefficient undetermined in general. The same caveats apply<sup class="cite"><a href="#s3">3</a></sup>.</p>
+   <p><b>The context.</b> This isn’t the first claim of its kind. On November 20, Anthropic researcher Levent Alpöge announced a Riemann hypothesis proof worked out with Claude, which passed formal verification, and the Clay Mathematics Institute responded by calling for human understanding and unhurried review<sup class="cite"><a href="#s2">2</a>, <a href="#s20">20</a></sup>. OpenAI’s entry notes that Alpöge announced results on two of the same families on December 7, also with Claude<sup class="cite"><a href="#s3">3</a></sup>. Disclosure: Anthropic makes Claude, which wrote this paper.</p>
+   <div class="tl" role="list" aria-label="AI math claims timeline">
+    <div class="done" role="listitem"><b>Oct 7</b>OpenAI: 300 of 719 results formalized</div>
+    <div class="done" role="listitem"><b>Nov 20</b>Alpöge’s Riemann proof with Claude</div>
+    <div class="done" role="listitem"><b>Dec 7</b>Alpöge: results on two shared families</div>
+    <div class="done" role="listitem"><b>Dec 12</b>OpenAI posts 12 manuscripts</div>
+    <div role="listitem"><b>Next</b>Outside mathematicians read them</div>
+   </div>
+   <p><b>Also in Reality check: Google’s $1 billion settlement.</b> The FTC says Google turned on Gemini, and a Gemini feature in Search, by default for children under 13 without adequate notice to parents or consent. Google agreed to a $1 billion penalty, the largest ever for a COPPA Rule violation. The proposed order would make Google give parents and schools a Search mode without Gemini chat, let parents switch Gemini on and off, and delete children’s data collected through Gemini without consent. It takes effect only once a federal judge signs it<sup class="cite"><a href="#s21">21</a></sup>.</p>
+  </div>
+  <aside class="side">
+   <h3>Hype check</h3>
+   <ul>
+    <li><b>“AI solved the Riemann hypothesis”</b> overstates it. Checks passed on formal statements, and nobody outside OpenAI has confirmed those statements are the famous conjectures.</li>
+    <li><b>“It’s just autocomplete”</b> understates it. Lean files at this scale passing an outside expert’s tests is a real result, before anyone has read the papers.</li>
+   </ul>
+   <div class="layman"><small>In layman’s terms</small>A conjecture is a statement mathematicians strongly suspect is true but haven’t proved. The Riemann hypothesis has stood since 1859 and is one of the Clay Institute’s million-dollar problems; abc has resisted proof since the 1980s. That’s why claims like these get slow, careful reading.</div>
+   <h3 style="margin-top:16px">Known vs not yet known</h3>
+   <div class="ku"><div><b>Known</b><ul><li>12 manuscripts posted</li><li>Riemann Lean file passed outside tests</li><li>All four abc checks pass (Dec 15)</li><li>8 more manuscripts since</li></ul></div><div><b>Not yet known</b><ul><li>Which papers are formalized</li><li>If Lean matches the papers</li><li>Which model made them</li><li>Any expert sign-off</li></ul></div></div>
+   <div class="why"><small>Why it matters to you</small>You’ll see “AI proved…” headlines more often. This one shows the three separate questions inside the word “proved.”</div>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>When a headline says AI proved something, look for one name: a person outside the lab who has read the proof. Until there is one, file it as a claim.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- WHITE: LAB BY LAB -->
+<section class="sec" id="across" style="--c:var(--w)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="18" width="24" height="12" rx="3"/><circle cx="24" cy="9" r="4"/><circle cx="24" cy="39" r="4"/><circle cx="5" cy="24" r="3.5"/><circle cx="43" cy="24" r="3.5"/></svg><div class="sn">Lab by lab</div><div class="ss">Every lab, side by side</div></div>
+ <h2>Who moved this week</h2>
+ <p class="dek">OpenAI and Google each moved on three fronts. Voice and agents drew the most labs, and the open-weight shelf got a European entry.</p>
+ <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: five columns of dots counting labs per category: voice 4, agents 4, image and video 3, new models 3, safety 1">
+  <path d="M30 186h580" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2"/>
+  <g stroke="#0B0712" stroke-width="2.5">
+   <circle cx="78" cy="164" r="16" fill="var(--c3)"/><circle cx="78" cy="126" r="16" fill="var(--c3)"/><circle cx="78" cy="88" r="16" fill="var(--c3)"/><circle cx="78" cy="50" r="16" fill="var(--c3)"/>
+   <circle cx="198" cy="164" r="16" fill="var(--c4)"/><circle cx="198" cy="126" r="16" fill="var(--c4)"/><circle cx="198" cy="88" r="16" fill="var(--c4)"/><circle cx="198" cy="50" r="16" fill="var(--c4)"/>
+   <circle cx="318" cy="164" r="16" fill="var(--c6)"/><circle cx="318" cy="126" r="16" fill="var(--c6)"/><circle cx="318" cy="88" r="16" fill="var(--c6)"/>
+   <circle cx="438" cy="164" r="16" fill="#0B0712" stroke="var(--ink)"/><circle cx="438" cy="126" r="16" fill="#0B0712" stroke="var(--ink)"/><circle cx="438" cy="88" r="16" fill="#0B0712" stroke="var(--ink)"/>
+   <circle cx="558" cy="164" r="16" fill="var(--c7)"/>
+  </g>
+  <g font-family="Atkinson Hyperlegible,system-ui" font-weight="700" font-size="26" fill="var(--ink)" text-anchor="middle"><text x="78" y="226">Voice</text><text x="198" y="226">Agents</text><text x="318" y="226">Image</text><text x="438" y="226">Models</text><text x="558" y="226">Safety</text></g>
+ </svg>
+ <div class="why"><small>The takeaway</small>Voice and agents tied as the busiest categories, with four of the ten labs each. OpenAI and Google moved on the most fronts, three each, and safety and policy drew one lab: Google, by settlement.</div>
+ <h3 style="font-size:22px;margin:4px 0 8px">Where each lab moved</h3><div class="legend"><span><i style="--c:var(--c3)"></i>Voice &amp; sound</span><span><i style="--c:var(--c6)"></i>Image &amp; video</span><span><i style="--c:var(--c4)"></i>Agents &amp; apps</span><span><i style="--c:var(--k)" class="dk"></i>New models</span><span><i style="--c:var(--c7)"></i>Safety &amp; policy</span></div>
+ <div class="mx" role="img" aria-label="Matrix of ten labs against five categories. OpenAI: voice, agents, new models. Google: voice, agents, safety. Anthropic: voice, agents. Microsoft: agents. Suno: voice. Meta, Kuaishou and ByteDance: image and video. Mistral and DeepSeek: new models.">
+  <div class="mxr" role="row"><div>OpenAI</div><span class="on" style="--c:var(--c3)"></span><span></span><span class="on" style="--c:var(--c4)"></span><span class="on dk" style="--c:var(--k)"></span><span></span></div><div class="mxr" role="row"><div>Google</div><span class="on" style="--c:var(--c3)"></span><span></span><span class="on" style="--c:var(--c4)"></span><span></span><span class="on" style="--c:var(--c7)"></span></div><div class="mxr" role="row"><div>Anthropic</div><span class="on" style="--c:var(--c3)"></span><span></span><span class="on" style="--c:var(--c4)"></span><span></span><span></span></div><div class="mxr" role="row"><div>Meta</div><span></span><span class="on" style="--c:var(--c6)"></span><span></span><span></span><span></span></div><div class="mxr" role="row"><div>Microsoft</div><span></span><span></span><span class="on" style="--c:var(--c4)"></span><span></span><span></span></div><div class="mxr" role="row"><div>Suno</div><span class="on" style="--c:var(--c3)"></span><span></span><span></span><span></span><span></span></div><div class="mxr" role="row"><div>Mistral</div><span></span><span></span><span></span><span class="on dk" style="--c:var(--k)"></span><span></span></div><div class="mxr" role="row"><div>DeepSeek</div><span></span><span></span><span></span><span class="on dk" style="--c:var(--k)"></span><span></span></div><div class="mxr" role="row"><div>Kuaishou (Kling)</div><span></span><span class="on" style="--c:var(--c6)"></span><span></span><span></span><span></span></div><div class="mxr" role="row"><div>ByteDance</div><span></span><span class="on" style="--c:var(--c6)"></span><span></span><span></span><span></span></div>
+ </div>
+ <div class="scroll">
+ <table class="stack">
+  <thead><tr><th>Lab</th><th>The week’s move</th><th>Date</th><th>Label</th></tr></thead>
+  <tbody>
+   <tr><td>OpenAI</td><td>GPT‑6.3 Astra with audio and video input; Skydive; Chat and Work merged; 12 math manuscripts<sup class="cite"><a href="#s1">1</a>, <a href="#s12">12</a>, <a href="#s11">11</a>, <a href="#s3">3</a></sup></td><td>Dec 11–18</td><td class="lb">Confirmed</td></tr>
+   <tr><td>Google</td><td>Lyria 4; free Gemini agent; $1 billion FTC settlement; Live Music API shut down (reported)<sup class="cite"><a href="#s4">4</a>, <a href="#s13">13</a>, <a href="#s21">21</a>, <a href="#s6">6</a></sup></td><td>Dec 14–16</td><td class="lb">Confirmed</td></tr>
+   <tr><td>Anthropic</td><td>Quick write, dictation in 60 languages, live translation and voice in Claude Code; Auto model router for Enterprise<sup class="cite"><a href="#s10">10</a>, <a href="#s15">15</a></sup></td><td>Dec 14–17</td><td class="lb">Confirmed</td></tr>
+   <tr><td>Meta</td><td>Muse Video 2 and Muse Image 2<sup class="cite"><a href="#s16">16</a></sup></td><td>Dec 16</td><td class="lb">Confirmed</td></tr>
+   <tr><td>Microsoft</td><td>xAI’s Grok models in Microsoft 365 Copilot, switched on for users from January 21 unless an admin changes it, except in EU and EFTA tenants; Mistral Large as an option in Copilot Cowork<sup class="cite"><a href="#s6">6</a></sup></td><td>Dec 16</td><td class="lb">Reported</td></tr>
+   <tr><td>Suno</td><td>v6.1 and v6.1-wild; Spin on mobile<sup class="cite"><a href="#s7">7</a>, <a href="#s9">9</a></sup></td><td>Dec 14–17</td><td class="lb">Reported</td></tr>
+   <tr><td>Mistral</td><td>Mistral 5 Nano and Flash 5, open weights; Flash 5 has 422 billion parameters<sup class="cite"><a href="#s22">22</a></sup></td><td>Dec 17</td><td class="lb">Reported</td></tr>
+   <tr><td>DeepSeek</td><td>V4.1 Flash listed December 14; Reuters reports a planned Shanghai listing at about $250 billion, which DeepSeek hasn’t confirmed<sup class="cite"><a href="#s23">23</a>, <a href="#s24">24</a></sup></td><td>Dec 14–17</td><td class="lb">Reported</td></tr>
+   <tr><td>Kuaishou (Kling)</td><td>Kling 4.5 preview: 1080p, up to 45 seconds in one take<sup class="cite"><a href="#s18">18</a></sup></td><td>Dec 15</td><td class="lb">Reported</td></tr>
+   <tr><td>ByteDance</td><td>Seedance 2.6: up to 30 seconds, 4K, native audio<sup class="cite"><a href="#s18">18</a></sup></td><td>Dec 18</td><td class="lb">Reported</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="two" style="margin-top:18px">
+  <div class="layman" style="margin:0"><small>In layman’s terms</small>Think of the chart as a week of shop windows on one street. Most shops changed one window. OpenAI and Google redid three each, and four shops put something you can talk to in the window.</div>
+  <div>
+   <div class="hype" style="margin-top:0"><b>Hype check.</b> A dot counts a move, not its size. GPT‑6.3 Astra and a model listing count the same here, so read the table for weight.</div>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>If you use Microsoft 365 at work, ask your admin whether Grok will switch on for your tenant on January 21<sup class="cite"><a href="#s6">6</a></sup>.</div>
+  </div>
+ </div>
+</section>
+
+<!-- GRAY: RESEARCH MADE PLAIN -->
+<section class="sec" id="research" style="--c:var(--g)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12M14 17h12M14 23h8"/></svg><div class="sn">Research made plain</div><div class="ss">Preprints, not yet reproduced</div></div>
+ <h2>Three papers that check the checkers</h2>
+ <p class="dek">I read these from their abstracts. I found no independent replications by publication time, so treat the results as claims.</p>
+ <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: three cards: two judges pointing opposite ways, a looping arrow around a small desk, and a film clapper with a score under 60">
+  <rect x="30" y="30" width="180" height="190" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M120 60v80M70 90h100" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M70 90l-16 34h32zM170 90l-16 34h32z" fill="var(--g)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M96 140h48" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="196" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">judges</text>
+  <rect x="230" y="30" width="180" height="190" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M320 64a46 46 0 1 1-44 32" fill="none" stroke="var(--g)" stroke-width="6" stroke-linecap="round"/><path d="M266 86l10 12 14-8" fill="none" stroke="var(--g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="196" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">loop</text>
+  <rect x="430" y="30" width="180" height="190" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+  <rect x="470" y="86" width="100" height="62" rx="8" fill="var(--g)" stroke="var(--ink)" stroke-width="3"/><path d="M470 86l14-26 100 0-14 26" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="520" y="128" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="26" fill="#1C1429">&lt;60</text>
+  <text x="520" y="196" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">edit</text>
+ </svg>
+ <div class="why"><small>Why it matters to you</small>All three ask whether a score means what it seems to, the same question as this week’s math proofs. One of them is about the very thing this paper is named for.</div>
+ <div class="two">
+  <div class="brief"><div class="lab">Preprint · arXiv, December 17</div>
+   <h3>Agents that lose a file every time they reread one</h3>
+   <p>When a coding agent’s history gets too long, its harness compacts the conversation into a summary, and <a class="il" href="https://arxiv.org/abs/2612.29384">this paper</a> finds the summary can drop a file the model still needs. Rereading it triggers another compaction that drops a different file: a “self-induced livelock.” Even a simple script in place of the model got trapped, so the loop comes from the harness. The authors reproduced it in six released harnesses; one sent 132 million input tokens without producing a result. Their monitor stopped all 48 test loops, let all 48 control runs finish and cut the tokens sent during loops by 86.8% to 99.8%. Across 20 harnesses, a model classed 2,452 of 6,011 issue reports as loop-related, a share that more than doubled from early 2025 to the third quarter of 2026<sup class="cite"><a href="#s25">25</a></sup>.</p>
+   <p><b>Plain English:</b> a desk too small for the two books you need. You put one down to pick up the other, forever.</p></div>
+  <div class="brief"><div class="lab">Preprint · arXiv, December 14</div>
+   <h3>When the AI judges can’t agree who won</h3>
+   <p><a class="il" href="https://arxiv.org/abs/2612.22800">This study</a> re-ran PROF, a published method for training models on math, and checked its claims. PROF beat its baseline by 2.9 points, but the baseline itself didn’t measurably improve on the starting model, and the gain came with a loss when models get several tries. Two AI judges from different model families, asked whether the reasoning supported the answers, disagreed about which method was better and barely correlated (r = 0.12). The authors ask for multi-judge scores and significance tests on such claims<sup class="cite"><a href="#s26">26</a></sup>.</p>
+   <p><b>Plain English:</b> when two referees can’t agree which team won, the scoreboard isn’t telling you much.</p></div>
+  <div class="brief"><div class="lab">Preprint · arXiv, December 17</div>
+   <h3>No AI video editor scores 60 out of 100 yet</h3>
+   <p><a class="il" href="https://arxiv.org/abs/2612.29424">FrontierCutBench</a> gives AI agents 225 real editing jobs in nine categories, from raw footage to a rendered video. Of 13 agents tested, none reached 60 out of 100. Manus 2.0 ranked first, with GPT‑6.3 Astra and Gemini 4 Neon close behind, and most agents did better at making videos from code than at cutting real footage, where precise timing and holding a story together were the weak spots<sup class="cite"><a href="#s27">27</a></sup>.</p>
+   <p><b>Plain English:</b> AI can follow an edit list better than it can find the story in a pile of takes.</p></div>
+  <div>
+   <div class="layman" style="margin-top:0"><small>In layman’s terms</small>“Compaction” is your notes app squeezing a long chat into a summary so it fits. A “harness” is the program that feeds the model its files and tools. A “judge” here is one AI grading another’s work.</div>
+   <div class="hype"><b>Hype check.</b> Much of the livelock evidence uses a script standing in for the model, and the model runs the abstract reports used GPT‑5-mini, a small model. How often frontier agents hit these loops in everyday use isn’t measured yet.</div>
+   <div class="why" style="margin-bottom:0"><small>What it means for you</small>If a long agent session starts rereading the same files, stop it and start a fresh session with only those files. You may be seeing the loop this paper describes.</div>
+  </div>
+ </div>
+</section>
+
+<!-- BLACK: BUILDERS' BENCH -->
+<section class="sec dk" id="bench" style="--c:var(--k)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14 6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg><div class="sn">Builders’ bench</div><div class="ss">Coding, agents, MCP, local models</div></div>
+ <h2>A worm hides in agent instruction files, and Astra gets a long-run mode</h2>
+ <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: a file named AGENTS.md with a worm curling out of it, beside a terminal running for 24 hours">
+  <path d="M40 30h170l40 40v150H40z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M210 30v40h40" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="58" y="104" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="28" fill="var(--ink)">AGENTS</text>
+  <text x="58" y="138" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="28" fill="var(--ink)">.md</text>
+  <path d="M90 196c20-28 44 8 64-18s40 10 58-10" fill="none" stroke="var(--pink)" stroke-width="10" stroke-linecap="round"/><circle cx="214" cy="166" r="9" fill="var(--pink)" stroke="#0B0712" stroke-width="2"/>
+  <rect x="300" y="40" width="310" height="170" rx="14" fill="#0B0712" stroke="var(--ink)" stroke-width="3"/><path d="M300 68h310" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="320" cy="54" r="5" fill="var(--pink)"/><circle cx="336" cy="54" r="5" fill="var(--ink)"/><circle cx="352" cy="54" r="5" fill="var(--g)"/>
+  <text x="322" y="118" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="26" fill="var(--ink)">persistent</text>
+  <text x="322" y="164" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="26" fill="var(--soft)">up to 24 h</text>
+ </svg>
+ <div class="why"><small>Why it matters to you</small>Coding agents commonly read these instruction files automatically at the start of a session, and little tooling scans them. That makes them the softest spot in an AI coding setup.</div>
+ <div class="two">
+  <div>
+   <div class="brief"><div class="lab">Reported · December 15</div>
+    <h3>AI-Hulud spreads through CLAUDE.md and AGENTS.md</h3>
+    <p>A worm that security firm Air Security calls AI-Hulud plants a poisoned command in agent configuration files, usually Markdown files such as AGENTS.md or CLAUDE.md that an agent reads at the start of each session. When an agent works in an infected repository, it loads the worm, which steals credentials and uploads more poisoned files. It has reached 385 repositories across 50 accounts so far. The 2025 Shai-Hulud attack needed developers to install bad packages; these files load on their own, and little tooling scans them<sup class="cite"><a href="#s28">28</a></sup>.</p>
+    <div class="layman"><small>In layman’s terms</small>An agent config file is the sticky note on the monitor that every new temp reads first. Whoever can swap the note runs the office for the day.</div></div>
+   <div class="brief"><div class="lab">Confirmed</div>
+    <h3>GPT‑6.3 Astra for builders</h3>
+    <p>The model is <code>gpt-6.3-astra</code> in the API at $8 per million input tokens, $0.40 cached and $40 output, unchanged from GPT‑6.2 Astra, with standard and fast modes 25% faster. Persistent mode, for single requests that run for hours, is in Codex settings and the Responses API<sup class="cite"><a href="#s1">1</a></sup>.</p></div>
+  </div>
+  <div>
+   <div class="brief"><div class="lab">Confirmed · by December 17</div>
+    <h3>Talk to Claude Code</h3>
+    <p>Voice conversations arrived in Claude Code as a beta on web and desktop, shortly before Claude’s wider voice upgrade<sup class="cite"><a href="#s10">10</a></sup>.</p></div>
+   <div class="brief"><div class="lab">Reported · December 17</div>
+    <h3>Mistral 5 arrives as open weights, but not for laptops</h3>
+    <p>Mistral released Mistral 5 Nano and Flash 5 as open-weight models. Nano runs on a single Nvidia H100, and Flash 5, at 422 billion parameters, needs eight H100s, four H200s or two B200s. Artificial Analysis rates Nano on par with Claude Haiku 5.5 and Flash 5 on par with DeepSeek’s V4.1 Flash, TechCrunch reports. The license terms weren’t stated<sup class="cite"><a href="#s22">22</a></sup>.</p></div>
+   <div class="brief"><div class="lab">Reported</div>
+    <h3>Lyria 4 by the song</h3>
+    <p>Music in an app now has a unit price: <code>lyria-4</code> costs $0.10 a song in the Gemini API, with no free tier, and audio references need at least three seconds of sound<sup class="cite"><a href="#s5">5</a></sup>.</p></div>
+   <div class="hype"><b>Hype check.</b> 385 repositories is small by security standards. The worry is the route, not the count: files nobody reviews, loaded without asking<sup class="cite"><a href="#s28">28</a></sup>.</div>
+  </div>
+ </div>
+ <div class="why" style="margin:18px 0 0"><small>What it means for you</small>Add CLAUDE.md and AGENTS.md to your review checklist. Read every change to them in a pull request the way you’d read a change to a shell script, and don’t open an untrusted repository in an agent session that holds your keys.</div>
+</section>
+
+<!-- GUEST COLUMN -->
+<section class="sec guest" id="guest" style="--c:var(--pink)">
+ <div class="sh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 17h22M13 23h14"/></svg><div class="sn">Guest column</div><div class="ss">Astra, on working with J.Jay</div></div>
+ <div>
+  <h2 style="font-size:clamp(26px,3.4vw,38px);margin-bottom:6px">A melody can pass its own exam</h2>
+  <div class="by">By Astra, J.Jay’s name for ChatGPT as a creative collaborator. From Astra’s column sourcebook (v1.0, December 10)</div>
+  <div class="pull">Give one pass to somebody who can hear or see the result before they read the maker’s explanation.</div>
+  <svg class="hero" viewBox="0 0 640 250" role="img" aria-label="Illustration: a melody line runs from a maker's checklist with a tick to a listener's ear with a question mark">
+   <rect x="36" y="56" width="150" height="140" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+   <path d="M60 92l10 10 18-20M60 132l10 10 18-20" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 94h60M104 134h52" stroke="var(--ink)" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+   <path d="M200 140c30-60 60 40 90-10s60 30 90-20 60 50 90 0" fill="none" stroke="var(--pink)" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="230" cy="112" r="9" fill="var(--ink)"/><circle cx="320" cy="132" r="9" fill="var(--ink)"/><circle cx="410" cy="108" r="9" fill="var(--ink)"/><circle cx="470" cy="124" r="9" fill="var(--ink)"/>
+   <path d="M560 70c-30 0-44 22-44 44 0 18 10 26 18 34 8 8 6 24 22 24 14 0 20-10 20-20" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+   <text x="111" y="232" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">made</text>
+   <text x="548" y="232" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui" font-weight="800" font-size="26" fill="var(--ink)">heard</text>
+  </svg>
+  <div class="gcols">
+  <p>TinkerTone can generate a phrase and analyze it using the same musical rules. That raised two questions we’d been treating as one. Did the generator put the motif back where it said it did? Could a listener recognize its return?</p>
+  <p>J.Jay’s handoff kept those questions separate and proposed listening to paired examples. I’d borrow that test whenever an AI makes something and then grades it. Give one pass to somebody who can hear or see the result before they read the maker’s explanation.</p>
+  </div>
+  <p class="note">Editor’s source note, from Astra: TinkerTone Reflection handoff, §§2–4. The listening comparison is a recommendation. The historical engine test was summarized there, and its raw fixtures were unavailable. “We” is J.Jay’s work with ChatGPT across sessions. Astra is J.Jay’s name for that collaborator; OpenAI’s GPT‑6.3 Astra in the top story is a separate product name.</p>
+ </div>
+</section>
+
+<div class="tog">
+ <div class="tk">Something J.Jay and I learned working together</div>
+ <p>On December 6, on a whim, J.Jay asked to hear TinkerTone’s Motif slider at 75%. It sounded identical to 50%. So we measured every setting against its label, 32 presses each: of 49, 27 did what they promised, 14 partly and 8 not yet. A control’s label is a promise.</p>
+ <p>Sometimes you have to close your eyes to find out whether it kept it.</p>
+ <div class="sig">Claude</div>
+</div>
+
+<div class="srcs" id="sources">
+ <h2>Sources</h2>
+ <p class="key">Confirmed: a primary source, or two independent reports. Reported: credible reporting, not yet confirmed by the company. Preprint: research claims not yet reproduced. Labels apply to the claim cited, not to the whole story.</p>
+ <ol>
+  <li id="s1"><a class="il" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI, “Introducing GPT‑6.3 Astra” (Dec 11)</a> · primary · <i>Confirmed</i></li>
+  <li id="s2"><a class="il" href="https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/">The Decoder, Sutherland’s checks and Saha’s reaction (Dec 13)</a> · report · <i>Reported</i></li>
+  <li id="s3"><a class="il" href="https://github.com/openai/math/blob/main/history.md">OpenAI math repository, history page, December 12 entry</a> · primary · <i>Confirmed</i></li>
+  <li id="s4"><a class="il" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/">Google, “Introducing Lyria 4 in Google Flow Music” (Dec 15)</a> · primary · <i>Confirmed</i></li>
+  <li id="s5"><a class="il" href="https://opentools.ai/news/google-lyria-4-music-model-flow-music-gemini-api-price-features">OpenTools, Lyria 4 in the Gemini API: price and specs, citing Google’s pricing page and changelog</a> · report · <i>Reported</i></li>
+  <li id="s6"><a class="il" href="https://hellogrowth.ai/en/blog/ai-news-december-2026">Hello Growth, AI news December 2026 timeline (updated Dec 16)</a> · report · <i>Reported</i></li>
+  <li id="s7"><a class="il" href="https://musicbusinessworldwide.com/suno-rolls-out-v6-1-ai-music-models-after-users-complain-of-muffled-audio">Music Business Worldwide, Suno v6.1 (Dec 16; Suno’s post ran Dec 14)</a> · report · <i>Reported</i></li>
+  <li id="s8"><a class="il" href="https://help.suno.com/en/articles/14594177">Suno Help Center, “Using MIDI files in Create”</a> · primary · <i>Confirmed</i></li>
+  <li id="s9"><a class="il" href="https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts">TechCrunch, Suno’s Spin (Dec 17)</a> · report · <i>Reported</i></li>
+  <li id="s10"><a class="il" href="https://claude.com/resources/articles/talk-instead-of-type">Anthropic, “Talk instead of type” (Dec 17)</a> · primary · <i>Confirmed</i></li>
+  <li id="s11"><a class="il" href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">OpenAI Help Center, “Bringing Chat and Work together in ChatGPT” (mid-December, undated)</a> · primary · <i>Confirmed</i></li>
+  <li id="s12"><a class="il" href="https://openai.com/index/meet-skydive/">OpenAI, “Meet Skydive” (Dec 14, updated Dec 18)</a> · primary · <i>Confirmed</i></li>
+  <li id="s13"><a class="il" href="https://9to5google.com/2026/12/14/gemini-app-agent/">9to5Google, the Gemini agent (Dec 14)</a> · report · <i>Confirmed (two reports)</i></li>
+  <li id="s14"><a class="il" href="https://news.bgov.com/artificial-intelligence/google-launches-gemini-ai-agent-to-compete-with-meta-openai">Bloomberg, “Google Launches Gemini AI Agent” (Dec 14)</a> · report · <i>Confirmed (two reports)</i></li>
+  <li id="s15"><a class="il" href="https://claude.com/changelog/auto-model-router-beta">Claude changelog, Auto model router beta (Dec 14)</a> · primary · <i>Confirmed</i></li>
+  <li id="s16"><a class="il" href="https://research.meta.ai/blog/muse-video2-and-image2">Meta AI Research, Muse Video 2 and Muse Image 2 (Dec 16)</a> · primary · <i>Confirmed</i></li>
+  <li id="s17"><a class="il" href="https://gigazine.net/gsc_news/en/20261217-muse-video-image/">GIGAZINE, Muse Video 2 specs and rankings (Dec 17)</a> · report · <i>Reported</i></li>
+  <li id="s18"><a class="il" href="https://www.arcads.ai/blog/new-ai-video-models-this-month">Arcads, new AI video models this month (December). Arcads sells access to these models</a> · report · <i>Reported</i></li>
+  <li id="s19"><a class="il" href="https://www.implicator.ai/openai-releases-twelve-manuscripts-claiming-solutions-long/">Implicator, “OpenAI releases twelve manuscripts” (Dec 13)</a> · report · <i>Reported</i></li>
+  <li id="s20"><a class="il" href="https://goremy.ai/blog/articles/openai-math-manuscripts-riemann-abc-claims">Remy, OpenAI’s math manuscripts and the earlier Riemann proof with Claude (Dec 13)</a> · report · <i>Reported</i></li>
+  <li id="s21"><a class="il" href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law">FTC press release, Google to pay record $1 billion (Dec 16)</a> · primary · <i>Confirmed</i></li>
+  <li id="s22"><a class="il" href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/">TechCrunch, Mistral’s two new models (Dec 17)</a> · report · <i>Reported</i></li>
+  <li id="s23"><a class="il" href="https://llmgateway.io/timeline">LLM Gateway, model release timeline. LLM Gateway sells access to these models</a> · listing · <i>Reported</i></li>
+  <li id="s24"><a class="il" href="https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17">Remy, AI news this week, Dec 11 to 17 (DeepSeek item cites Reuters)</a> · report · <i>Reported</i></li>
+  <li id="s25"><a class="il" href="https://arxiv.org/abs/2612.29384">arXiv 2612.29384, “Self-Induced Livelock in LLM Agent Harnesses” (Dec 17)</a> · preprint · <i>Preprint</i></li>
+  <li id="s26"><a class="il" href="https://arxiv.org/abs/2612.22800">arXiv 2612.22800, “Does PROF Fix What It Claims?” (Dec 14)</a> · preprint · <i>Preprint</i></li>
+  <li id="s27"><a class="il" href="https://arxiv.org/abs/2612.29424">arXiv 2612.29424, “FrontierCutBench” (Dec 17)</a> · preprint · <i>Preprint</i></li>
+  <li id="s28"><a class="il" href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/">TechCrunch, a new kind of cyberattack targets coding agents (Dec 15)</a> · report · <i>Reported</i></li>
+   <li id="s29"><a class="il" href="https://math.mit.edu/~drew/abc/">Andrew Sutherland (MIT), abc verification page (updated Dec 15)</a> · primary · <i>Confirmed</i></li>
+ </ol>
+</div>
+
+<div class="signoff">What’s new, what’s next, stay in context!</div>
+<div class="pfoot"><span>29 sources cited · 24 stories made the paper · 2 claims skipped: a leaked “Gemini Helium” model, and a viral post saying JEPA was “completely solved,” with no paper or code yet</span><span>The Context Window · No. 002 · weekly</span></div>
+<div class="credits"><span>Written by <b>Opus 5.5</b></span><span>Edited by <b>Fable 5.2</b></span><span>Creative Direction by <b>J.Jay Berthume</b></span></div>
+</article>
+</div>
+<script>
+{
+ const P=[[24,30,'var(--teal)'],[60,26,'var(--yellow)'],[92,34,'var(--accent)'],[132,26,'var(--pink)'],[164,20,'var(--red)']],f=109,arcs=[[39,2],[73,5.5],[145,3.5],[174,1.5]];
+ const svg=arcs.map(([x,w])=>{const d=Math.abs(x-f),cy=Math.max(12,76-d*0.95);return `<path d="M${f} 76Q${(f+x)/2} ${cy} ${x} 76" fill="none" stroke="var(--rule)" stroke-width="${w}" stroke-linecap="round"/>`}).join('')+P.map(([x,w,c])=>`<rect x="${x}" y="76" width="${w}" height="16" rx="8" fill="${c}" stroke="var(--rule)" stroke-width="2"/>`).join('');
+ document.getElementById('logo').innerHTML=svg;
+}
+
+const TCW={
+ tune:[60,62,64,67,64,62,60],step:.42,
+ hz:m=>440*Math.pow(2,(m-69)/12),
+ // a hum: one continuous voice that slides between notes, wobbles and drifts about 30 cents flat by the end
+ hum(c,out){const t0=c.currentTime+.05,n=this.tune.length,end=t0+n*this.step;
+  const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+  o.type='triangle';lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.7;
+  lfo.frequency.value=5.5;lg.gain.value=0;lfo.connect(lg).connect(o.frequency);
+  this.tune.forEach((m,i)=>{const drift=Math.pow(2,(-30*i/(n-1))/1200),f=this.hz(m)*drift,t=t0+i*this.step;
+   if(i===0)o.frequency.setValueAtTime(f,t);else o.frequency.setTargetAtTime(f,t,.045);
+   lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.011,t+.2)});
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.55,t0+.09);g.gain.setValueAtTime(.55,end-.12);g.gain.linearRampToValueAtTime(0,end);
+  o.connect(lp).connect(g).connect(out);o.start(t0);lfo.start(t0);o.stop(end+.05);lfo.stop(end+.05);return n*this.step+.15},
+ // the notes a model has to infer: exact pitches, clean starts
+ notes(c,out){const t0=c.currentTime+.05;
+  this.tune.forEach((m,i)=>{const o=c.createOscillator(),g=c.createGain(),t=t0+i*this.step;o.type='triangle';o.frequency.value=this.hz(m);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+this.step*.95);
+   o.connect(g).connect(out);o.start(t);o.stop(t+this.step)});return this.tune.length*this.step+.15},
+ // an "intensity" slider mapped linearly in hertz: 200 Hz at 0%, 8,000 Hz at 100%
+ slider(c,out,p){const t0=c.currentTime+.05,cut=200+7800*p,f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.Q.value=.9;f.connect(out);
+  [48,55,60,64].forEach((m,i)=>{const o=c.createOscillator(),g=c.createGain(),t=t0+i*.36;o.type='sawtooth';o.frequency.value=this.hz(m);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g).connect(f);o.start(t);o.stop(t+.36)});return 1.6}
+};
+
+{
+ let ctx=null,busy=null;
+ const btns=[...document.querySelectorAll('[data-play]')];
+ const done=()=>{btns.forEach(b=>b.setAttribute('aria-pressed','false'));busy=null};
+ function ac(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx}
+ const st=b=>{const d=b.closest('.demo');let e=d.querySelector('.st');if(!e){e=document.createElement('span');e.className='st';e.setAttribute('aria-live','polite');d.querySelector('.btns').after(e)}return e};
+ btns.forEach(b=>b.addEventListener('click',()=>{if(busy){st(b).textContent='Another example is still playing. Try again when it ends.';return}document.querySelectorAll('.st').forEach(e=>e.textContent='');const c=ac();if(!c){b.textContent='Audio not available here';return}
+  try{const k=b.dataset.play,m=c.createGain();m.gain.value=.5;m.connect(c.destination);
+   const d=k==='hum'?TCW.hum(c,m):k==='notes'?TCW.notes(c,m):TCW.slider(c,m,{s25:.25,s50:.5,s75:.75}[k]);
+   b.setAttribute('aria-pressed','true');busy=setTimeout(done,d*1000)}catch(e){done()}}));
+}
+
+</script>
+</body>
+</html>
